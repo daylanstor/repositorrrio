@@ -1,0 +1,24 @@
+{
+  "_nota": "Los datos de tu negocio los llena tu asistente de IA al instalar. Abajo están las reglas de las alertas.",
+  "marca": "Tu Negocio",
+  "negocio": "",
+  "cuentaMeta": "",
+  "simboloMoneda": "S/",
+  "mensajePara": "",
+  "metricaEstrella": "conversaciones de WhatsApp y compras",
+  "umbrales": {
+    "caidaCtrPct": 15,
+    "subidaCostoPct": 20,
+    "caidaComprasPct": 25,
+    "hookBueno": 30,
+    "hookDebil": 20,
+    "holdDebil": 25,
+    "frecuenciaFatiga": 3,
+    "escalarSiCostoMenorA": 0.9,
+    "escalarPct": 20,
+    "pausarSiGastoSinCompraX": 2,
+    "anuncioOlvidadoPct": 5,
+    "concentracionEdadPct": 60,
+    "ritmoMinimoPct": 85
+  }
+}

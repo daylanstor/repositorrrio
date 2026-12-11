@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-10",
+  "titular": "Las conversaciones suben 20 %, pero las compras caen 44 %: el cuello de botella está en el chat",
+  "resumen": [
+    "Últimos 7 días: S/ 105.28 de gasto, 171 conversaciones (antes 142) y 14 compras (antes 25).",
+    "Cada conversación cuesta S/ 0.62, 15 % menos. Cada compra pasó de S/ 4.14 a S/ 7.52.",
+    "El 62 % del gasto va a personas de 25 a 44 años y generan el 70.2 % de las conversaciones."
+  ],
+  "acciones": [
+    {
+      "prioridad": "alta",
+      "que": "Revisar los chats de la semana que no terminaron en pedido",
+      "por_que": "Llegaron 171 conversaciones (20 % más) pero solo 14 compras (44 % menos): el anuncio trae gente, el cierre falla.",
+      "orden": null
+    },
+    {
+      "prioridad": "media",
+      "que": "Subir 20 % el presupuesto del conjunto «Público amplio · Lima»",
+      "por_que": "«Video testimonio de cliente» consigue conversaciones a S/ 0.58, por debajo del promedio, con frecuencia 1.6.",
+      "orden": "En la cuenta de Tu Negocio (000000000000000), sube el presupuesto diario del conjunto activo «Público amplio · Lima» de S/ 15.00 a S/ 18.00. Muéstrame el cambio y pide mi confirmación antes de aplicarlo."
+    },
+    {
+      "prioridad": "baja",
+      "que": "Reemplazar «Video detrás de cámaras» por un creativo nuevo",
+      "por_que": "Solo recibió S/ 3.16 de S/ 105.28 en 7 días: Meta casi no lo muestra.",
+      "orden": "Pausa el anuncio «Video detrás de cámaras» (id 100000000000003) en la cuenta de Tu Negocio y sugiéreme qué creativo nuevo subir en su lugar. Pide mi confirmación antes de pausar."
+    }
+  ],
+  "vigilar": "Mañana mira si las compras se recuperan: Meta a veces registra las ventas con unos días de demora.",
+  "mensaje_cliente": "¡Buena semana de mensajes! Nos escribieron 171 personas, más que la semana pasada. El reto ahora es cerrar más ventas en el chat: revisemos juntos las conversaciones que quedaron sin pedido.",
+  "fuente": "Ejemplo de la plantilla · así se verá el análisis diario de tu asistente de IA"
+}

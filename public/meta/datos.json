@@ -1,0 +1,925 @@
+{
+  "generado": "2026-12-10",
+  "cuenta": {
+    "id": "000000000000000",
+    "nombre": "TU NEGOCIO (EJEMPLO)",
+    "moneda": "PEN"
+  },
+  "marca": "Tu Negocio",
+  "moneda": "S/",
+  "demo": true,
+  "rango": {
+    "desde": "2026-11-10",
+    "hasta": "2026-12-09"
+  },
+  "presupuestoDiario": 15,
+  "ritmo7": 100.3,
+  "total": {
+    "gasto": 451.52,
+    "impresiones": 50027,
+    "clics": 1119,
+    "conversaciones": 649,
+    "compras": 90,
+    "vistas3s": 17454,
+    "thruplay": 7251,
+    "ctrTodos": 5.66,
+    "ctrEnlace": 2.24,
+    "cpm": 9.03,
+    "cpc": 0.4,
+    "costoConversacion": 0.7,
+    "costoCompra": 5.02,
+    "hookRate": 34.9,
+    "holdRate": 41.5,
+    "alcance": 24403,
+    "frecuencia": 2.05
+  },
+  "ultimos7": {
+    "gasto": 105.28,
+    "impresiones": 12066,
+    "clics": 251,
+    "conversaciones": 171,
+    "compras": 14,
+    "vistas3s": 4035,
+    "thruplay": 1619,
+    "ctrTodos": 5.67,
+    "ctrEnlace": 2.08,
+    "cpm": 8.73,
+    "cpc": 0.42,
+    "costoConversacion": 0.62,
+    "costoCompra": 7.52,
+    "hookRate": 33.4,
+    "holdRate": 40.1
+  },
+  "previos7": {
+    "gasto": 103.51,
+    "impresiones": 11349,
+    "clics": 275,
+    "conversaciones": 142,
+    "compras": 25,
+    "vistas3s": 4179,
+    "thruplay": 1735,
+    "ctrTodos": 5.86,
+    "ctrEnlace": 2.42,
+    "cpm": 9.12,
+    "cpc": 0.38,
+    "costoConversacion": 0.73,
+    "costoCompra": 4.14,
+    "hookRate": 36.8,
+    "holdRate": 41.5
+  },
+  "kpis": [
+    {
+      "id": "gasto",
+      "valor30": 451.52,
+      "valor7": 105.28,
+      "previo7": 103.51,
+      "cambio7": 1.7
+    },
+    {
+      "id": "conversaciones",
+      "valor30": 649,
+      "valor7": 171,
+      "previo7": 142,
+      "cambio7": 20.4
+    },
+    {
+      "id": "costoConversacion",
+      "valor30": 0.7,
+      "valor7": 0.62,
+      "previo7": 0.73,
+      "cambio7": -15.1
+    },
+    {
+      "id": "compras",
+      "valor30": 90,
+      "valor7": 14,
+      "previo7": 25,
+      "cambio7": -44
+    },
+    {
+      "id": "costoCompra",
+      "valor30": 5.02,
+      "valor7": 7.52,
+      "previo7": 4.14,
+      "cambio7": 81.6
+    },
+    {
+      "id": "hookRate",
+      "valor30": 34.9,
+      "valor7": 33.4,
+      "previo7": 36.8,
+      "cambio7": -9.2
+    },
+    {
+      "id": "holdRate",
+      "valor30": 41.5,
+      "valor7": 40.1,
+      "previo7": 41.5,
+      "cambio7": -3.4
+    },
+    {
+      "id": "ctrEnlace",
+      "valor30": 2.24,
+      "valor7": 2.08,
+      "previo7": 2.42,
+      "cambio7": -14
+    },
+    {
+      "id": "cpm",
+      "valor30": 9.03,
+      "valor7": 8.73,
+      "previo7": 9.12,
+      "cambio7": -4.3
+    }
+  ],
+  "dias": [
+    {
+      "fecha": "2026-11-10",
+      "gasto": 14,
+      "impresiones": 1717,
+      "alcance": 1311,
+      "clics": 37,
+      "ctrTodos": 6.27,
+      "vistas3s": 632,
+      "thruplay": 275,
+      "conversaciones": 17,
+      "compras": 2
+    },
+    {
+      "fecha": "2026-11-11",
+      "gasto": 15.09,
+      "impresiones": 1743,
+      "alcance": 1381,
+      "clics": 44,
+      "ctrTodos": 4.16,
+      "vistas3s": 574,
+      "thruplay": 247,
+      "conversaciones": 22,
+      "compras": 4
+    },
+    {
+      "fecha": "2026-11-12",
+      "gasto": 15.37,
+      "impresiones": 1676,
+      "alcance": 1285,
+      "clics": 46,
+      "ctrTodos": 5.93,
+      "vistas3s": 536,
+      "thruplay": 230,
+      "conversaciones": 24,
+      "compras": 5
+    },
+    {
+      "fecha": "2026-11-13",
+      "gasto": 15.15,
+      "impresiones": 1854,
+      "alcance": 1323,
+      "clics": 40,
+      "ctrTodos": 4.89,
+      "vistas3s": 624,
+      "thruplay": 234,
+      "conversaciones": 24,
+      "compras": 3
+    },
+    {
+      "fecha": "2026-11-14",
+      "gasto": 14.86,
+      "impresiones": 1543,
+      "alcance": 1092,
+      "clics": 29,
+      "ctrTodos": 5.68,
+      "vistas3s": 568,
+      "thruplay": 220,
+      "conversaciones": 24,
+      "compras": 4
+    },
+    {
+      "fecha": "2026-11-15",
+      "gasto": 15.02,
+      "impresiones": 1617,
+      "alcance": 1284,
+      "clics": 35,
+      "ctrTodos": 6.77,
+      "vistas3s": 508,
+      "thruplay": 217,
+      "conversaciones": 18,
+      "compras": 4
+    },
+    {
+      "fecha": "2026-11-16",
+      "gasto": 15.03,
+      "impresiones": 1502,
+      "alcance": 1176,
+      "clics": 32,
+      "ctrTodos": 5.84,
+      "vistas3s": 509,
+      "thruplay": 210,
+      "conversaciones": 20,
+      "compras": 3
+    },
+    {
+      "fecha": "2026-11-17",
+      "gasto": 14.47,
+      "impresiones": 1768,
+      "alcance": 1319,
+      "clics": 41,
+      "ctrTodos": 6.07,
+      "vistas3s": 638,
+      "thruplay": 262,
+      "conversaciones": 19,
+      "compras": 4
+    },
+    {
+      "fecha": "2026-11-18",
+      "gasto": 15.88,
+      "impresiones": 1698,
+      "alcance": 1353,
+      "clics": 36,
+      "ctrTodos": 6.38,
+      "vistas3s": 606,
+      "thruplay": 242,
+      "conversaciones": 23,
+      "compras": 3
+    },
+    {
+      "fecha": "2026-11-19",
+      "gasto": 15.76,
+      "impresiones": 1550,
+      "alcance": 1296,
+      "clics": 29,
+      "ctrTodos": 4.66,
+      "vistas3s": 531,
+      "thruplay": 244,
+      "conversaciones": 24,
+      "compras": 3
+    },
+    {
+      "fecha": "2026-11-20",
+      "gasto": 15.26,
+      "impresiones": 1516,
+      "alcance": 1063,
+      "clics": 41,
+      "ctrTodos": 6.66,
+      "vistas3s": 487,
+      "thruplay": 219,
+      "conversaciones": 20,
+      "compras": 3
+    },
+    {
+      "fecha": "2026-11-21",
+      "gasto": 15.82,
+      "impresiones": 1864,
+      "alcance": 1589,
+      "clics": 34,
+      "ctrTodos": 4.69,
+      "vistas3s": 615,
+      "thruplay": 259,
+      "conversaciones": 19,
+      "compras": 2
+    },
+    {
+      "fecha": "2026-11-22",
+      "gasto": 15.48,
+      "impresiones": 1698,
+      "alcance": 1391,
+      "clics": 37,
+      "ctrTodos": 4.36,
+      "vistas3s": 646,
+      "thruplay": 290,
+      "conversaciones": 22,
+      "compras": 3
+    },
+    {
+      "fecha": "2026-11-23",
+      "gasto": 14.98,
+      "impresiones": 1424,
+      "alcance": 1232,
+      "clics": 38,
+      "ctrTodos": 6.91,
+      "vistas3s": 546,
+      "thruplay": 207,
+      "conversaciones": 24,
+      "compras": 4
+    },
+    {
+      "fecha": "2026-11-24",
+      "gasto": 15.13,
+      "impresiones": 1746,
+      "alcance": 1323,
+      "clics": 32,
+      "ctrTodos": 6.1,
+      "vistas3s": 570,
+      "thruplay": 249,
+      "conversaciones": 19,
+      "compras": 2
+    },
+    {
+      "fecha": "2026-11-25",
+      "gasto": 15.43,
+      "impresiones": 1696,
+      "alcance": 1426,
+      "clics": 42,
+      "ctrTodos": 4.11,
+      "vistas3s": 650,
+      "thruplay": 292,
+      "conversaciones": 17,
+      "compras": 2
+    },
+    {
+      "fecha": "2026-11-26",
+      "gasto": 15.77,
+      "impresiones": 1906,
+      "alcance": 1494,
+      "clics": 39,
+      "ctrTodos": 6.65,
+      "vistas3s": 707,
+      "thruplay": 306,
+      "conversaciones": 26,
+      "compras": 6
+    },
+    {
+      "fecha": "2026-11-27",
+      "gasto": 14.8,
+      "impresiones": 1510,
+      "alcance": 1203,
+      "clics": 37,
+      "ctrTodos": 5.01,
+      "vistas3s": 536,
+      "thruplay": 232,
+      "conversaciones": 19,
+      "compras": 4
+    },
+    {
+      "fecha": "2026-11-28",
+      "gasto": 15.45,
+      "impresiones": 1664,
+      "alcance": 1149,
+      "clics": 40,
+      "ctrTodos": 6.75,
+      "vistas3s": 647,
+      "thruplay": 289,
+      "conversaciones": 18,
+      "compras": 2
+    },
+    {
+      "fecha": "2026-11-29",
+      "gasto": 14.4,
+      "impresiones": 1647,
+      "alcance": 1192,
+      "clics": 45,
+      "ctrTodos": 4.56,
+      "vistas3s": 584,
+      "thruplay": 238,
+      "conversaciones": 17,
+      "compras": 3
+    },
+    {
+      "fecha": "2026-11-30",
+      "gasto": 14.89,
+      "impresiones": 1489,
+      "alcance": 1144,
+      "clics": 38,
+      "ctrTodos": 6.25,
+      "vistas3s": 528,
+      "thruplay": 209,
+      "conversaciones": 21,
+      "compras": 3
+    },
+    {
+      "fecha": "2026-12-01",
+      "gasto": 14.05,
+      "impresiones": 1461,
+      "alcance": 1181,
+      "clics": 30,
+      "ctrTodos": 5.29,
+      "vistas3s": 537,
+      "thruplay": 229,
+      "conversaciones": 19,
+      "compras": 2
+    },
+    {
+      "fecha": "2026-12-02",
+      "gasto": 14.15,
+      "impresiones": 1672,
+      "alcance": 1235,
+      "clics": 46,
+      "ctrTodos": 6.29,
+      "vistas3s": 640,
+      "thruplay": 232,
+      "conversaciones": 22,
+      "compras": 5
+    },
+    {
+      "fecha": "2026-12-03",
+      "gasto": 15.2,
+      "impresiones": 1774,
+      "alcance": 1511,
+      "clics": 34,
+      "ctrTodos": 4.03,
+      "vistas3s": 569,
+      "thruplay": 210,
+      "conversaciones": 28,
+      "compras": 2
+    },
+    {
+      "fecha": "2026-12-04",
+      "gasto": 15.21,
+      "impresiones": 1876,
+      "alcance": 1387,
+      "clics": 38,
+      "ctrTodos": 6.98,
+      "vistas3s": 612,
+      "thruplay": 248,
+      "conversaciones": 22,
+      "compras": 1
+    },
+    {
+      "fecha": "2026-12-05",
+      "gasto": 14.85,
+      "impresiones": 1711,
+      "alcance": 1464,
+      "clics": 35,
+      "ctrTodos": 6.92,
+      "vistas3s": 587,
+      "thruplay": 259,
+      "conversaciones": 27,
+      "compras": 2
+    },
+    {
+      "fecha": "2026-12-06",
+      "gasto": 14.3,
+      "impresiones": 1756,
+      "alcance": 1320,
+      "clics": 35,
+      "ctrTodos": 4.82,
+      "vistas3s": 574,
+      "thruplay": 211,
+      "conversaciones": 23,
+      "compras": 1
+    },
+    {
+      "fecha": "2026-12-07",
+      "gasto": 15.29,
+      "impresiones": 1708,
+      "alcance": 1341,
+      "clics": 36,
+      "ctrTodos": 4.02,
+      "vistas3s": 540,
+      "thruplay": 195,
+      "conversaciones": 24,
+      "compras": 3
+    },
+    {
+      "fecha": "2026-12-08",
+      "gasto": 14.83,
+      "impresiones": 1449,
+      "alcance": 1051,
+      "clics": 32,
+      "ctrTodos": 6.89,
+      "vistas3s": 539,
+      "thruplay": 240,
+      "conversaciones": 21,
+      "compras": 3
+    },
+    {
+      "fecha": "2026-12-09",
+      "gasto": 15.6,
+      "impresiones": 1792,
+      "alcance": 1379,
+      "clics": 41,
+      "ctrTodos": 6.17,
+      "vistas3s": 614,
+      "thruplay": 256,
+      "conversaciones": 26,
+      "compras": 2
+    }
+  ],
+  "anuncios": [
+    {
+      "id": "100000000000001",
+      "nombre": "Video testimonio de cliente",
+      "estado": "ACTIVE",
+      "calidad": "ABOVE_AVERAGE",
+      "gasto": 234.79,
+      "participacion": 52,
+      "impresiones": 27260,
+      "frecuencia": 1.6,
+      "ctrTodos": 4,
+      "ctrEnlace": 2.13,
+      "cpc": 0.4,
+      "conversaciones": 405,
+      "costoConversacion": 0.58,
+      "compras": 49,
+      "costoCompra": 4.79,
+      "ganchoP25": 34,
+      "retencion": [
+        34,
+        25.8,
+        21.1,
+        17.7,
+        16.7
+      ],
+      "completan": 49,
+      "holdRate": 20,
+      "tiempoMedio": 4,
+      "ctr7": 4.2,
+      "gasto7": 57.9,
+      "frecuencia7": 1.4
+    },
+    {
+      "id": "100000000000002",
+      "nombre": "Video producto en uso",
+      "estado": "ACTIVE",
+      "calidad": "AVERAGE",
+      "gasto": 139.97,
+      "participacion": 31,
+      "impresiones": 14704,
+      "frecuencia": 1.85,
+      "ctrTodos": 4.6,
+      "ctrEnlace": 2.36,
+      "cpc": 0.4,
+      "conversaciones": 167,
+      "costoConversacion": 0.84,
+      "compras": 29,
+      "costoCompra": 4.83,
+      "ganchoP25": 30,
+      "retencion": [
+        30,
+        22.8,
+        18.6,
+        15.6,
+        14.7
+      ],
+      "completan": 49,
+      "holdRate": 20,
+      "tiempoMedio": 5,
+      "ctr7": 4.7,
+      "gasto7": 44.22,
+      "frecuencia7": 1.4
+    },
+    {
+      "id": "100000000000003",
+      "nombre": "Video detrás de cámaras",
+      "estado": "ACTIVE",
+      "calidad": "AVERAGE",
+      "gasto": 54.18,
+      "participacion": 12,
+      "impresiones": 5692,
+      "frecuencia": 2.1,
+      "ctrTodos": 5.2,
+      "ctrEnlace": 2.35,
+      "cpc": 0.4,
+      "conversaciones": 65,
+      "costoConversacion": 0.83,
+      "compras": 12,
+      "costoCompra": 4.51,
+      "ganchoP25": 26,
+      "retencion": [
+        26,
+        19.8,
+        16.1,
+        13.5,
+        12.7
+      ],
+      "completan": 49,
+      "holdRate": 20,
+      "tiempoMedio": 6,
+      "ctr7": 5.2,
+      "gasto7": 3.16,
+      "frecuencia7": 1.4
+    },
+    {
+      "id": "100000000000004",
+      "nombre": "Imagen promoción de lanzamiento",
+      "estado": "PAUSED",
+      "calidad": "BELOW_AVERAGE",
+      "gasto": 22.58,
+      "participacion": 5,
+      "impresiones": 2371,
+      "frecuencia": 2.35,
+      "ctrTodos": 5.8,
+      "ctrEnlace": 2.36,
+      "cpc": 0.4,
+      "conversaciones": 12,
+      "costoConversacion": 1.88,
+      "compras": 0,
+      "costoCompra": null,
+      "ganchoP25": 22,
+      "retencion": [
+        22,
+        16.7,
+        13.7,
+        11.4,
+        10.8
+      ],
+      "completan": 49,
+      "holdRate": 20,
+      "tiempoMedio": 7,
+      "ctr7": null,
+      "gasto7": 0,
+      "frecuencia7": null
+    }
+  ],
+  "edades": [
+    {
+      "segmento": "18-24",
+      "gasto": 27.09,
+      "pctGasto": 6,
+      "conversaciones": 30,
+      "pctConv": 4.6,
+      "costoConversacion": 0.9
+    },
+    {
+      "segmento": "25-34",
+      "gasto": 135.45,
+      "pctGasto": 30,
+      "conversaciones": 221,
+      "pctConv": 34.1,
+      "costoConversacion": 0.61
+    },
+    {
+      "segmento": "35-44",
+      "gasto": 144.49,
+      "pctGasto": 32,
+      "conversaciones": 234,
+      "pctConv": 36.1,
+      "costoConversacion": 0.62
+    },
+    {
+      "segmento": "45-54",
+      "gasto": 81.28,
+      "pctGasto": 18,
+      "conversaciones": 92,
+      "pctConv": 14.2,
+      "costoConversacion": 0.88
+    },
+    {
+      "segmento": "55-64",
+      "gasto": 45.15,
+      "pctGasto": 10,
+      "conversaciones": 51,
+      "pctConv": 7.9,
+      "costoConversacion": 0.89
+    },
+    {
+      "segmento": "65+",
+      "gasto": 18.06,
+      "pctGasto": 4,
+      "conversaciones": 21,
+      "pctConv": 3.2,
+      "costoConversacion": 0.86
+    }
+  ],
+  "generos": [
+    {
+      "segmento": "female",
+      "gasto": 288.98,
+      "pctGasto": 64,
+      "conversaciones": 415,
+      "pctConv": 63.9,
+      "costoConversacion": 0.7
+    },
+    {
+      "segmento": "male",
+      "gasto": 149,
+      "pctGasto": 33,
+      "conversaciones": 214,
+      "pctConv": 33,
+      "costoConversacion": 0.7
+    },
+    {
+      "segmento": "unknown",
+      "gasto": 13.54,
+      "pctGasto": 3,
+      "conversaciones": 20,
+      "pctConv": 3.1,
+      "costoConversacion": 0.68
+    }
+  ],
+  "plataformas": [
+    {
+      "plataforma": "facebook",
+      "gasto": 279.94,
+      "pctGasto": 62,
+      "ctrTodos": 4.6,
+      "conversaciones": 376,
+      "costoConversacion": 0.74
+    },
+    {
+      "plataforma": "instagram",
+      "gasto": 171.58,
+      "pctGasto": 38,
+      "ctrTodos": 5.1,
+      "conversaciones": 273,
+      "costoConversacion": 0.63
+    }
+  ],
+  "edadGenero": [
+    {
+      "edad": "18-24",
+      "celdas": [
+        {
+          "genero": "female",
+          "gasto": 17.34,
+          "conversaciones": 19
+        },
+        {
+          "genero": "male",
+          "gasto": 8.94,
+          "conversaciones": 10
+        },
+        {
+          "genero": "unknown",
+          "gasto": 0.81,
+          "conversaciones": 1
+        }
+      ]
+    },
+    {
+      "edad": "25-34",
+      "celdas": [
+        {
+          "genero": "female",
+          "gasto": 86.69,
+          "conversaciones": 141
+        },
+        {
+          "genero": "male",
+          "gasto": 44.7,
+          "conversaciones": 73
+        },
+        {
+          "genero": "unknown",
+          "gasto": 4.06,
+          "conversaciones": 7
+        }
+      ]
+    },
+    {
+      "edad": "35-44",
+      "celdas": [
+        {
+          "genero": "female",
+          "gasto": 92.47,
+          "conversaciones": 150
+        },
+        {
+          "genero": "male",
+          "gasto": 47.68,
+          "conversaciones": 77
+        },
+        {
+          "genero": "unknown",
+          "gasto": 4.34,
+          "conversaciones": 7
+        }
+      ]
+    },
+    {
+      "edad": "45-54",
+      "celdas": [
+        {
+          "genero": "female",
+          "gasto": 52.02,
+          "conversaciones": 59
+        },
+        {
+          "genero": "male",
+          "gasto": 26.82,
+          "conversaciones": 30
+        },
+        {
+          "genero": "unknown",
+          "gasto": 2.44,
+          "conversaciones": 3
+        }
+      ]
+    },
+    {
+      "edad": "55-64",
+      "celdas": [
+        {
+          "genero": "female",
+          "gasto": 28.9,
+          "conversaciones": 33
+        },
+        {
+          "genero": "male",
+          "gasto": 14.9,
+          "conversaciones": 17
+        },
+        {
+          "genero": "unknown",
+          "gasto": 1.35,
+          "conversaciones": 1
+        }
+      ]
+    },
+    {
+      "edad": "65+",
+      "celdas": [
+        {
+          "genero": "female",
+          "gasto": 11.56,
+          "conversaciones": 13
+        },
+        {
+          "genero": "male",
+          "gasto": 5.96,
+          "conversaciones": 7
+        },
+        {
+          "genero": "unknown",
+          "gasto": 0.54,
+          "conversaciones": 1
+        }
+      ]
+    }
+  ],
+  "embudo": [
+    {
+      "etapa": "Impresiones",
+      "valor": 50027
+    },
+    {
+      "etapa": "Vistas de 3 s",
+      "valor": 17454
+    },
+    {
+      "etapa": "ThruPlay",
+      "valor": 7251
+    },
+    {
+      "etapa": "Clics al enlace",
+      "valor": 1119
+    },
+    {
+      "etapa": "Conversaciones",
+      "valor": 649
+    },
+    {
+      "etapa": "Compras",
+      "valor": 90
+    }
+  ],
+  "alertas": [
+    {
+      "nivel": "alerta",
+      "titulo": "Las compras bajaron 44 % esta semana",
+      "detalle": "25 → 14 compras registradas por Meta, aunque las conversaciones subieron (142 → 171). Si los chats llegan pero no cierran, el problema está en la atención o la oferta, no en el anuncio: revisar los chats sin pedido.",
+      "orden": null
+    },
+    {
+      "nivel": "bien",
+      "titulo": "Gancho: 34.9 % llega a 3 segundos",
+      "detalle": "Por encima de la referencia de 30 %: el inicio del video detiene el scroll.",
+      "orden": null
+    },
+    {
+      "nivel": "oportunidad",
+      "titulo": "Escalar: «Video testimonio de cliente» consigue conversaciones a S/ 0.58",
+      "detalle": "Frecuencia 1.6 y calidad por encima del promedio. Subir el presupuesto del conjunto de S/ 15.00 a S/ 18.00 al día (+20 %).",
+      "orden": "En la cuenta de Tu Negocio (000000000000000), sube el presupuesto diario del conjunto activo «Público amplio · Lima» de S/ 15.00 a S/ 18.00. Muéstrame el cambio y pide mi confirmación antes de aplicarlo."
+    },
+    {
+      "nivel": "atencion",
+      "titulo": "Meta casi no le da entrega a «Video detrás de cámaras»",
+      "detalle": "Solo S/ 3.16 de S/ 105.28 en 7 días. Ocupa un espacio que podría usar un creativo nuevo.",
+      "orden": "Pausa el anuncio «Video detrás de cámaras» (id 100000000000003) en la cuenta de Tu Negocio y sugiéreme qué creativo nuevo subir en su lugar. Pide mi confirmación antes de pausar."
+    },
+    {
+      "nivel": "hallazgo",
+      "titulo": "El 62 % del gasto va a personas de 35-44 y 25-34 años",
+      "detalle": "Y generan el 70.2 % de las conversaciones. Es el público que de verdad responde: hablarle a él en los próximos creativos.",
+      "orden": null
+    }
+  ],
+  "controles": [
+    {
+      "control": "Hay 30 días de datos",
+      "ok": true,
+      "detalle": "30 días"
+    },
+    {
+      "control": "Gasto diario = gasto de los conjuntos",
+      "ok": true,
+      "detalle": "S/ 451.52 vs S/ 451.52"
+    },
+    {
+      "control": "Gasto por edad = gasto total",
+      "ok": true,
+      "detalle": "S/ 451.52 vs S/ 451.52"
+    },
+    {
+      "control": "Gasto por plataforma = gasto total",
+      "ok": true,
+      "detalle": "facebook S/ 279.94 + instagram S/ 171.58"
+    },
+    {
+      "control": "Conversaciones diarias = por edad",
+      "ok": true,
+      "detalle": "649 vs 649"
+    }
+  ],
+  "calidadOk": true
+}

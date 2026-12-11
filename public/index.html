@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Vista general · Cuadro de Mando</title>
+<script>/* enlaces antiguos del tablero de TikTok (/#videos, /#formula…) siguen funcionando */
+(function(){var h=location.hash.slice(1);if(["resumen","horario","videos","recomendaciones","formula","audiencia"].indexOf(h)>=0)location.replace("tiktok.html#"+h);})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="plataforma.css">
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.01em;margin:0}
+.num{font-variant-numeric:tabular-nums}
+.page{max-width:1440px;margin:0 auto;padding:28px 34px 60px;display:flex;flex-direction:column;gap:18px;animation:enter .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;min-width:0}
+.card h2{font-size:16.5px;font-weight:600}
+.cap{margin:4px 0 14px;color:var(--text-3);font-size:13px;line-height:1.5}
+.sec-t{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
+.sec-t h2{font-size:19px;font-weight:700}
+.sec-t p{margin:3px 0 0;color:var(--text-3);font-size:13px}
+
+/* héroe */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:30px 32px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#5a4136 0%,#33382f 45%,#262a22 100%);box-shadow:var(--shadow-lg)}
+.hero::after{content:"";position:absolute;right:-60px;top:-100px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#ee7d5e70,#ee7d5e00 70%)}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:30px;background:#ffffff17;border:1px solid #ffffff26;font-size:12px;font-weight:600}
+.hero .tag i{width:7px;height:7px;border-radius:50%;background:#3ccf8e}
+.hero h1{margin:14px 0 8px;font-size:31px;line-height:1.2;font-weight:700;max-width:920px;position:relative;z-index:1}
+.hero p{margin:0;color:#d9dccf;font-size:14.5px;max-width:860px;line-height:1.55;position:relative;z-index:1}
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px;position:relative;z-index:1}
+.hstats div{background:#ffffff0f;border:1px solid #ffffff1c;border-radius:14px;padding:14px 16px}
+.hstats small{display:flex;align-items:center;gap:7px;font-size:11px;color:#c9cdbf;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.hstats small img{width:18px;height:18px;border-radius:5px;object-fit:cover;background:#fff1eb}
+.hstats b{display:block;font-family:var(--display);font-size:27px;font-weight:700;margin:4px 0 2px}
+.hstats em{font-style:normal;font-size:12.5px;color:#d9dccf}
+.up{color:#8fe3b8!important}.down{color:#ffb3a3!important}
+
+/* espacios */
+.ws{display:flex;flex-direction:column;gap:16px;transition:transform .2s,box-shadow .2s}
+.ws:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.ws-top{display:flex;align-items:center;gap:12px}
+.ws-top .av{width:48px;height:48px;border-radius:14px;overflow:hidden;flex:none;background:#fff1eb;border:1px solid var(--border)}
+.ws-top .av img{width:100%;height:100%;object-fit:cover}
+.ws-top .av.mark img{object-fit:contain;padding:5px}
+.ws-top h3{font-size:18px;font-weight:700}
+.ws-top small{display:block;color:var(--text-3);font-size:12.5px}
+.chan{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:700;background:var(--brand-soft);color:var(--brand-strong);white-space:nowrap}
+.chan.paid{background:#e7f4f2;color:#00695e}
+.mk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mk div{background:var(--surface-2);border-radius:12px;padding:10px 12px;min-width:0}
+.mk small{display:block;font-size:11.5px;color:var(--text-3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk b{display:block;font-family:var(--display);font-size:20px;font-weight:700;margin:2px 0}
+.delta{display:inline-flex;align-items:center;padding:1px 7px;border-radius:20px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.delta.good{background:var(--ok-soft);color:var(--ok)}.delta.bad{background:var(--danger-soft);color:var(--danger)}.delta.eq{background:#f1ece5;color:var(--text-2)}
+.ws-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--text-3)}
+.btn{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:10px;padding:9px 14px;font:700 13px var(--font);background:var(--brand);color:#33382f;text-decoration:none;transition:background .15s,transform .15s;white-space:nowrap}
+.btn:hover{background:#ff8764;transform:translateY(-1px)}
+.chart svg{display:block;max-width:100%;overflow:visible}
+.ax{font-size:11px;fill:var(--text-3);font-family:var(--font)}
+.axs{font-size:11.5px;fill:var(--text);font-weight:600;font-family:var(--font)}
+.gl{stroke:var(--grid);stroke-width:1}
+.hx .guide{opacity:0}.hx:hover .guide{opacity:1}
+.hit{fill:transparent}
+.draw{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 1.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* atención */
+.feed{display:flex;flex-direction:column;gap:10px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);position:relative;overflow:hidden}
+.item::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c)}
+.item .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--cs);color:var(--c)}
+.item .lv{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.item b{display:block;font-size:14.5px;margin:2px 0 3px;line-height:1.35}
+.item p{margin:0;font-size:13px;color:var(--text-2);line-height:1.5}
+.item .from{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--text-2);background:var(--surface-2);border:1px solid var(--border);padding:4px 9px;border-radius:20px;white-space:nowrap;text-decoration:none}
+.item .from img{width:16px;height:16px;border-radius:4px;object-fit:cover;background:#fff1eb}
+.lv-alerta{--c:var(--danger);--cs:var(--danger-soft)}.lv-atencion{--c:var(--warn);--cs:var(--warn-soft)}.lv-bien{--c:var(--ok);--cs:var(--ok-soft)}.lv-hallazgo{--c:var(--info);--cs:var(--info-soft)}
+
+/* embudos */
+.fn{display:flex;flex-direction:column;gap:12px}
+.fr .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13px;color:var(--text-2)}
+.fr .top b{font-family:var(--display);font-size:17px;color:var(--text)}
+.fr .bar{height:12px;border-radius:7px;background:#f3ede6;overflow:hidden;margin-top:6px}
+.fr .bar i{display:block;height:100%;border-radius:7px;transform-origin:left;animation:growx .9s cubic-bezier(.2,.7,.2,1) both}
+.fr .rate{font-size:11.5px;color:var(--text-3);margin-top:3px}
+@keyframes growx{from{transform:scaleX(0)}}
+
+/* fuentes */
+.src{display:flex;flex-direction:column;gap:12px}
+.src .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.step{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);font-size:12.5px;font-weight:600;color:var(--text-2)}
+.arrow{color:var(--text-3);font-size:14px}
+.ok{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ok)}
+.ok i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.add{border:2px dashed var(--border-strong);background:transparent;box-shadow:none;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.add h2{color:var(--text-2)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:20px;background:var(--surface);border:1px solid var(--border);color:var(--text-2)}
+.tip{position:fixed;z-index:90;pointer-events:none;background:#262a22;color:#fff;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.55;box-shadow:var(--shadow-lg);opacity:0;transition:opacity .12s;max-width:280px}
+.tip.on{opacity:1}
+.demo{padding:12px 16px;border-radius:12px;background:var(--warn-soft);color:#7a4a00;font-size:13.5px;border:1px solid #f1d9a8}
+.err{padding:18px;border-radius:14px;background:var(--danger-soft);color:var(--danger);font-weight:600}
+@media (max-width:1150px){.hstats{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr 1fr}}
+@media (max-width:1000px){.g2{grid-template-columns:1fr}}
+@media (max-width:900px){.page{padding:20px 16px 48px}.hero{padding:22px 20px}.hero h1{font-size:23px}.hstats b{font-size:22px}}
+@media (max-width:600px){.g3{grid-template-columns:1fr}.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.item{grid-template-columns:auto 1fr}.item .from{grid-column:2;justify-self:start}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
+</style>
+</head>
+<body data-ws="general">
+<script src="plataforma.js"></script>
+<main class="pf-main"><div class="page" id="app"><div class="card">Cargando tus canales…</div></div></main>
+<div class="tip" id="tip"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(x,d=0)=>x==null||isNaN(x)?'—':Number(x).toLocaleString('es-PE',{minimumFractionDigits:d,maximumFractionDigits:d});
+let MON='S/';
+const S=x=>x==null||isNaN(x)?'—':MON+' '+nf(x,2);
+let FOTO='',LOGO='';
+const P=(x,d=1)=>x==null||isNaN(x)?'—':nf(x,d)+' %';
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],DIAS=['dom','lun','mar','mié','jue','vie','sáb'];
+const fd=s=>{if(!s)return'';const[y,m,d]=s.slice(0,10).split('-').map(Number);return d+' '+MES[m-1]};
+const fdl=s=>{const[y,m,d]=s.slice(0,10).split('-').map(Number);return DIAS[new Date(y,m-1,d).getDay()]+' '+d+' '+MES[m-1]};
+const sum=(a,f)=>a.reduce((t,x)=>t+(f(x)||0),0);
+const chg=(a,b)=>b?(a-b)/Math.abs(b)*100:null;
+const niceMax=v=>{if(!(v>0))return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));const n=v/p;return(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p};
+const compact=n=>Math.abs(n)>=10000?nf(n/1000,0)+'k':Math.abs(n)>=1000?nf(n/1000,1)+'k':nf(n);
+const IC={alert:'M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',ok:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12l3 3 5-6',bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z',arrow:'M5 12h14M13 6l6 6-6 6',plus:'M12 5v14M5 12h14'};
+const icon=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const delta=(c,dir=1)=>{if(c==null)return'';if(Math.abs(c)<1)return'<span class="delta eq">= igual</span>';const g=dir===0?null:(c>0)===(dir>0);return`<span class="delta ${g==null?'eq':g?'good':'bad'}">${c>0?'▲':'▼'} ${nf(Math.abs(c),c>=100?0:1)} %</span>`};
+const hd=(c,dir=1)=>{if(c==null)return'';const g=(c>0)===(dir>0);return`<span class="${Math.abs(c)<1?'':g?'up':'down'}">${c>0?'▲':'▼'} ${nf(Math.abs(c),1)} %</span>`};
+
+/* tooltip */
+const tip=$('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.classList.remove('on');return}
+  tip.innerHTML=t.getAttribute('data-tip');tip.classList.add('on');const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY-h-12;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y<8)y=e.clientY+18;tip.style.left=x+'px';tip.style.top=y+'px'});
+
+/* gráfico de área por día (una serie, un eje) */
+function area(el,vals,color,fmt,label){
+  const W=Math.max(280,el.clientWidth||600),H=170,L=44,R=46,T=12,B=24,iw=W-L-R,ih=H-T-B,n=vals.length;
+  const top=niceMax(Math.max(...vals.map(v=>v.v||0))*1.12),X=i=>L+iw*i/(n-1),Y=v=>T+ih*(1-v/top),slot=iw/(n-1);
+  let g='';for(let k=0;k<=2;k++){const v=top*k/2,y=Y(v);g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text class="ax" x="${L-8}" y="${y+4}" text-anchor="end">${compact(v)}</text>`}
+  const d=vals.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(p.v||0).toFixed(1)).join('');
+  g+=`<path d="${d}L${X(n-1)},${T+ih}L${X(0)},${T+ih}Z" fill="${color}" opacity=".12"/><path class="draw" d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  vals.forEach((p,i)=>{const x=X(i);g+=`<g class="hx" data-tip="${esc(`<b>${fdl(p.f)}</b><br>${label}: <b>${fmt(p.v)}</b>`)}"><rect class="hit" x="${x-slot/2}" y="${T}" width="${slot}" height="${ih}"/><line class="guide" x1="${x}" x2="${x}" y1="${T}" y2="${T+ih}" stroke="var(--text-3)"/><circle class="guide" cx="${x}" cy="${Y(p.v||0)}" r="5" fill="${color}" stroke="#fff" stroke-width="2"/></g>`;
+    if(i===0||i===n-1||i===Math.floor((n-1)/2))g+=`<text class="ax" x="${x}" y="${H-6}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${fd(p.f)}</text>`});
+  const last=vals[n-1];g+=`<circle cx="${X(n-1)}" cy="${Y(last.v||0)}" r="5" fill="${color}" stroke="#fff" stroke-width="2" pointer-events="none"/><text class="axs" x="${X(n-1)+9}" y="${Y(last.v||0)+4}" pointer-events="none">${compact(last.v||0)}</text>`;
+  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)} por día">${g}</svg>`;
+}
+
+let TK=null,MD=null,MA=null;
+const charts=[];
+function drawCharts(){charts.forEach(c=>{const el=$(c.id);if(el)area(el,c.vals,c.color,c.fmt,c.label)})}
+
+function tiktokStats(d){
+  const dd=[...d.diario].sort((a,b)=>a.date<b.date?-1:1),n=dd.length,u=dd.slice(-7),p=dd.slice(-14,-7),m30=dd.slice(-30),last=dd[n-1];
+  const vids=(d.videos||[]).map(v=>({...v,f:v.fecha||String(v.creado||'').slice(0,10)})).filter(v=>v.f);
+  const hoy=String(d.actualizado).slice(0,10),desde30=m30[0].date;
+  const v30=vids.filter(v=>v.f>=desde30);const ultimo=vids.reduce((a,v)=>!a||v.f>a.f?v:a,null);
+  const sinPub=ultimo?Math.round((Date.parse(hoy)-Date.parse(ultimo.f))/864e5):null;
+  const mejor=v30.reduce((a,v)=>!a||(v.views||0)>(a.views||0)?v:a,null);
+  const s=(a,k)=>sum(a,x=>x[k]);
+  return{dd,last,m30,hoy,v30,ultimo,sinPub,mejor,
+    seguidores:last.total_followers,nuevos7:s(u,'net_followers'),nuevosP:s(p,'net_followers'),
+    alcance7:s(u,'reach'),alcanceP:s(p,'reach'),perfil7:s(u,'profile_views'),perfilP:s(p,'profile_views'),
+    bio7:s(u,'bio_clicks'),bioP:s(p,'bio_clicks'),alcance30:s(m30,'reach'),perfil30:s(m30,'profile_views'),bio30:s(m30,'bio_clicks'),nuevos30:s(m30,'net_followers'),
+    likes7:s(u,'likes')+s(u,'comments')+s(u,'shares'),likesP:s(p,'likes')+s(p,'comments')+s(p,'shares')};
+}
+
+function render(){
+  const t=TK?tiktokStats(TK):null,m=MD;
+  const kp=id=>m?m.kpis.find(k=>k.id===id):null;
+  const items=[];
+  if(m){const LV={alerta:0,atencion:1,hallazgo:2,bien:3};m.alertas.forEach(a=>items.push({lv:a.nivel,t:a.titulo,d:a.detalle,src:'meta',o:LV[a.nivel]??2}))}
+  if(t){
+    const c=chg(t.nuevos7,t.nuevosP);
+    if(c!=null&&c<=-25)items.push({lv:'alerta',t:`Los seguidores nuevos bajaron ${nf(Math.abs(c),0)} % esta semana`,d:`${nf(t.nuevos7)} seguidores netos en los últimos 7 días frente a ${nf(t.nuevosP)} la semana anterior.`,src:'tiktok',o:0});
+    else if(c!=null&&c>=15)items.push({lv:'bien',t:`Los seguidores nuevos subieron ${nf(c,0)} % esta semana`,d:`${nf(t.nuevos7)} seguidores netos en 7 días (antes ${nf(t.nuevosP)}).`,src:'tiktok',o:3});
+    const ca=chg(t.alcance7,t.alcanceP);
+    if(ca!=null&&Math.abs(ca)>=15)items.push({lv:ca<0?'atencion':'bien',t:`El alcance ${ca<0?'bajó':'subió'} ${nf(Math.abs(ca),0)} % esta semana`,d:`${nf(t.alcance7)} personas alcanzadas en 7 días frente a ${nf(t.alcanceP)} la semana anterior.`,src:'tiktok',o:ca<0?1:3});
+    if(t.sinPub!=null&&t.sinPub>=4)items.push({lv:'atencion',t:`Llevas ${t.sinPub} días sin publicar en TikTok`,d:`El último video registrado es del ${fd(t.ultimo.f)}. La constancia sostiene el alcance.`,src:'tiktok',o:1});
+    if(t.mejor)items.push({lv:'hallazgo',t:`Tu mejor video de los últimos 30 días suma ${nf(t.mejor.views)} vistas`,d:`«${String(t.mejor.caption||'').slice(0,110)}${String(t.mejor.caption||'').length>110?'…':''}»`,src:'tiktok',o:2});
+  }
+  items.sort((a,b)=>a.o-b.o);
+  const SRC={tiktok:['TikTok',FOTO,'tiktok.html'],meta:[m?m.marca:'Meta Ads',LOGO,'meta.html']};
+  const LVL={alerta:['Alerta','alert'],atencion:['Atención','alert'],bien:['Va bien','ok'],hallazgo:['Hallazgo','bulb']};
+  const nAl=items.filter(i=>i.lv==='alerta'||i.lv==='atencion').length;
+  const conv7=kp('conversaciones'),comp7=kp('compras');
+  const titulo=t&&m?`Esta semana tu TikTok sumó ${nf(t.nuevos7)} seguidores y ${m.marca} recibió ${nf(conv7.valor7)} conversaciones por WhatsApp`:'Tu cuadro de mando';
+  const sub=MA?.titular?`La IA sobre Meta Ads: ${MA.titular}.`:'';
+
+  const tkCard=t?`<div class="card ws"><div class="ws-top"><span class="av"><img src="${FOTO}" alt=""></span><div><h3>${esc(TK.cuenta||'TikTok')}</h3><small>@${esc(TK.usuario||'')} · datos al ${fd(t.last.date)}</small></div><span class="chan">TikTok · orgánico</span></div>
+    <div class="mk"><div><small>Seguidores</small><b class="num">${nf(t.seguidores)}</b><span class="delta good">+${nf(t.nuevos7)} en 7 d</span></div>
+    <div><small>Alcance 7 días</small><b class="num">${compact(t.alcance7)}</b>${delta(chg(t.alcance7,t.alcanceP))}</div>
+    <div><small>Visitas al perfil</small><b class="num">${nf(t.perfil7)}</b>${delta(chg(t.perfil7,t.perfilP))}</div>
+    <div><small>Interacciones</small><b class="num">${nf(t.likes7)}</b>${delta(chg(t.likes7,t.likesP))}</div></div>
+    <div><div class="cap" style="margin:0 0 4px">Alcance diario · últimos 30 días</div><div class="chart" id="chTk"></div></div>
+    <div class="ws-foot"><span>Fuente: Windsor.ai · GitHub Actions · cada mañana</span><a class="btn" href="tiktok.html">Abrir TikTok ${icon('arrow',15)}</a></div></div>`:'';
+  const mCard=m?`<div class="card ws"><div class="ws-top"><span class="av mark"><img src="${LOGO}" alt=""></span><div><h3>${esc(m.marca)}</h3><small>Cuenta ${esc(m.cuenta.id)} · datos al ${fd(m.rango.hasta)}</small></div><span class="chan paid">Meta Ads · pagado</span></div>
+    <div class="mk"><div><small>Inversión 7 días</small><b class="num">${S(kp('gasto').valor7)}</b>${delta(kp('gasto').cambio7,0)}</div>
+    <div><small>Conversaciones</small><b class="num">${nf(conv7.valor7)}</b>${delta(conv7.cambio7,1)}</div>
+    <div><small>Costo por conv.</small><b class="num">${S(kp('costoConversacion').valor7)}</b>${delta(kp('costoConversacion').cambio7,-1)}</div>
+    <div><small>Compras</small><b class="num">${nf(comp7.valor7)}</b>${delta(comp7.cambio7,1)}</div></div>
+    <div><div class="cap" style="margin:0 0 4px">Conversaciones por WhatsApp · últimos 30 días</div><div class="chart" id="chMeta"></div></div>
+    <div class="ws-foot"><span>Fuente: MCP de Meta Ads · tu asistente de IA · cada mañana</span><a class="btn" href="meta.html">Abrir Meta Ads ${icon('arrow',15)}</a></div></div>`:'';
+
+  const fr=(l,v,base,color,rate)=>`<div class="fr"><div class="top"><span>${l}</span><b class="num">${v==null?'—':nf(v)}</b></div><div class="bar"><i style="width:${v==null?0:Math.max(1.5,Math.sqrt(v/base)*100)}%;background:${color}"></i></div>${rate?`<div class="rate">${rate}</div>`:''}</div>`;
+  const tkFun=t?[fr('Personas alcanzadas',t.alcance30,t.alcance30,'var(--s1)'),fr('Visitas al perfil',t.perfil30,t.alcance30,'var(--s1)',`${P(t.perfil30/t.alcance30*100,2)} de las alcanzadas`),fr('Clics al enlace de la bio',t.bio30,t.alcance30,'var(--s1)',`${P(t.bio30/t.perfil30*100,1)} de las visitas`),fr('Seguidores nuevos (netos)',t.nuevos30,t.alcance30,'var(--s1)')].join(''):'';
+  const mt=m?.total;const mFun=m?[fr('Personas alcanzadas',mt.alcance,mt.alcance,'var(--s2)'),fr('Clics al enlace',mt.clics,mt.alcance,'var(--s2)',`${P(mt.ctrEnlace,2)} de CTR de enlace`),fr('Conversaciones por WhatsApp',mt.conversaciones,mt.alcance,'var(--s2)',`${S(mt.costoConversacion)} cada una`),fr('Compras',mt.compras,mt.alcance,'var(--s2)',`${S(mt.costoCompra)} cada una`)].join(''):'';
+
+  $('app').innerHTML=`${(TK&&TK.demo)||(MD&&MD.demo)?`<div class="demo">Estás viendo <b>datos de ejemplo</b>${TK&&TK.demo&&MD&&MD.demo?'':TK&&TK.demo?' en TikTok':' en Meta Ads'}. Cuando termines la instalación aparecerán los tuyos.</div>`:''}
+  <section class="hero"><span class="tag"><i></i>Vista general · ${fdl(new Date(Date.now()-5*36e5).toISOString())} · 2 canales conectados</span>
+    <h1>${esc(titulo)}</h1><p>${esc(sub)}</p>
+    <div class="hstats">
+      ${t?`<div><small><img src="${FOTO}" alt="">Seguidores TikTok</small><b class="num">${nf(t.seguidores)}</b><em>+${nf(t.nuevos7)} en 7 días ${hd(chg(t.nuevos7,t.nuevosP))}</em></div>
+      <div><small><img src="${FOTO}" alt="">Alcance TikTok · 7 d</small><b class="num">${compact(t.alcance7)}</b><em>${hd(chg(t.alcance7,t.alcanceP))} vs ${compact(t.alcanceP)}</em></div>`:''}
+      ${m?`<div><small><img src="${LOGO}" alt="">Conversaciones · 7 d</small><b class="num">${nf(conv7.valor7)}</b><em>${hd(conv7.cambio7)} vs ${nf(conv7.previo7)}</em></div>
+      <div><small><img src="${LOGO}" alt="">Compras · 7 d</small><b class="num">${nf(comp7.valor7)}</b><em>${hd(comp7.cambio7)} vs ${nf(comp7.previo7)}</em></div>`:''}
+    </div></section>
+  <div class="sec-t"><div><h2>Tus espacios</h2><p>Cada marca y canal con sus cifras clave. Entra a cualquiera para ver el detalle.</p></div></div>
+  <div class="grid g2">${tkCard}${mCard}</div>
+  <div class="sec-t"><div><h2>Lo que necesita tu atención hoy</h2><p>${nAl} señales para revisar, de todos tus canales, ordenadas por urgencia.</p></div></div>
+  <div class="feed">${items.map(i=>{const[l,ic]=LVL[i.lv]||['Aviso','bulb'],s=SRC[i.src];return`<div class="item lv-${i.lv}"><span class="ic">${icon(ic,18)}</span><div><span class="lv">${l}</span><b>${esc(i.t)}</b><p>${esc(i.d)}</p></div><a class="from" href="${s[2]}"><img src="${s[1]}" alt="">${s[0]}</a></div>`}).join('')}</div>
+  <div class="sec-t"><div><h2>Del primer vistazo a la venta</h2><p>Últimos 30 días. El orgánico y el pagado miden etapas distintas: cada embudo se lee por separado.</p></div></div>
+  <div class="grid g2">
+    ${t?`<div class="card"><h2>TikTok · ${esc(TK.cuenta||'')}</h2><p class="cap">Del alcance al seguidor. Barras en escala de raíz cuadrada.</p><div class="fn">${tkFun}</div></div>`:''}
+    ${m?`<div class="card"><h2>Meta Ads · ${esc(m.marca)}</h2><p class="cap">Del alcance a la compra. Barras en escala de raíz cuadrada.</p><div class="fn">${mFun}</div></div>`:''}
+  </div>
+  <div class="sec-t"><div><h2>Cómo se alimenta la plataforma</h2><p>Cada mañana, sin que tu computadora esté encendida.</p></div></div>
+  <div class="grid g3">
+    <div class="card src"><h2>TikTok orgánico</h2><div class="row"><span class="step">TikTok</span><span class="arrow">→</span><span class="step">Windsor.ai</span><span class="arrow">→</span><span class="step">GitHub Actions</span></div><span class="ok"><i></i>Último dato: ${t?fd(t.last.date):'—'} · actualizado ${TK?fd(TK.actualizado):'—'}</span><p class="cap" style="margin:0">Un script fijo trae las cifras cada mañana.</p></div>
+    <div class="card src"><h2>Meta Ads pagado</h2><div class="row"><span class="step">Meta Ads</span><span class="arrow">→</span><span class="step">MCP de Meta</span><span class="arrow">→</span><span class="step">Tu asistente de IA</span></div><span class="ok"><i></i>Último dato: ${m?fd(m.rango.hasta):'—'} · controles ${m?m.controles.filter(c=>c.ok).length+'/'+m.controles.length:'—'}</span><p class="cap" style="margin:0">La IA lee la cuenta (solo lectura), un programa calcula y verifica, y la IA escribe el análisis.</p></div>
+    <div class="card add"><h2>${icon('plus',18)} Suma tu próximo canal</h2><p class="cap" style="margin:0">El mismo marco recibe cualquier fuente con datos diarios.</p><div class="pills"><span>Instagram</span><span>Google Ads</span><span>Ventas del CRM</span><span>Tienda online</span></div></div>
+  </div>`;
+  charts.length=0;
+  if(t)charts.push({id:'chTk',vals:t.m30.map(x=>({f:x.date,v:x.reach})),color:'var(--s1)',fmt:v=>nf(v),label:'Alcance'});
+  if(m)charts.push({id:'chMeta',vals:m.dias.map(x=>({f:x.fecha,v:x.conversaciones})),color:'var(--s2)',fmt:v=>nf(v),label:'Conversaciones'});
+  drawCharts();
+  $('nav').innerHTML=`<p>Vista general</p><a class="on" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Resumen de canales</span>${nAl?`<b class="nav-badge hot">${nAl}</b>`:''}</a>`;
+  PF.foot('2 canales conectados',`TikTok al ${t?fd(t.last.date):'—'} · Meta al ${m?fd(m.rango.hasta):'—'}`);
+}
+
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawCharts,150)});
+Promise.all([
+  fetch('data.json?v='+Date.now()).then(r=>r.json()).catch(()=>null),
+  fetch('meta/datos.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null),
+  fetch('meta/analisis.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+]).then(([tk,md,ma])=>{TK=tk&&tk.diario&&tk.diario.length>=14?tk:null;MD=md;MA=ma;if(MD&&MD.moneda)MON=MD.moneda;FOTO=PF.foto()||PF.ini(TK?TK.cuenta:'T');LOGO=PF.logo()||PF.ini(MD?MD.marca:'N');
+  if(!TK&&!MD){$('app').innerHTML='<div class="err">No se pudieron cargar los datos de los canales.</div>';return}
+  render();
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Meta Ads · Cuadro de Mando</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="plataforma.css">
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.01em;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.icon{flex:none;display:inline-block;vertical-align:middle}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- Estructura ---------- */
+.page{max-width:1440px;margin:0 auto;padding:28px 34px 60px}
+.view{display:none;flex-direction:column;gap:18px}
+.view.on{display:flex;animation:enter .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.eyebrow{margin:0 0 5px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-strong)}
+.head h1{font-size:27px;line-height:1.2;font-weight:700;max-width:860px}
+.head .sub{margin:6px 0 0;color:var(--text-3);font-size:13.5px;max-width:760px;line-height:1.5}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:30px;background:var(--surface);border:1px solid var(--border);font-size:12.5px;color:var(--text-2);font-weight:500;box-shadow:var(--shadow)}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.chip.bad .dot{background:var(--danger)}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-main{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;min-width:0}
+.card h2{font-size:16.5px;font-weight:600;line-height:1.3}
+.card .cap{margin:4px 0 14px;color:var(--text-3);font-size:13px;line-height:1.5}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.note{margin:12px 0 0;font-size:12px;color:var(--text-3);line-height:1.5}
+
+/* ---------- Héroe ---------- */
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:28px 30px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#5a4136 0%,#33382f 45%,#262a22 100%);box-shadow:var(--shadow-lg)}
+.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#ee7d5e66,#ee7d5e00 70%)}
+.hero img.mark{position:absolute;right:26px;bottom:-24px;width:150px;opacity:.13}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:30px;background:#ffffff17;border:1px solid #ffffff26;font-size:12px;font-weight:600;letter-spacing:.02em}
+.hero .tag i{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.hero h1{margin:14px 0 8px;font-size:30px;line-height:1.2;font-weight:700;max-width:900px;position:relative;z-index:1}
+.hero p{margin:0;color:#d9dccf;font-size:14.5px;max-width:820px;line-height:1.55;position:relative;z-index:1}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}
+.hero-stats div{min-width:130px}
+.hero-stats small{display:block;font-size:11px;color:#b9bdae;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.hero-stats b{display:block;font-family:var(--display);font-size:26px;font-weight:700;margin-top:2px}
+.hero-stats em{font-style:normal;font-size:12.5px;color:#d9dccf}
+.hero-stats em.bad{color:#ffb3a3}.hero-stats em.good{color:#8fe3b8}
+
+/* ---------- Indicadores ---------- */
+.kpi{position:relative;display:flex;flex-direction:column;gap:4px;padding:18px 20px 14px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.kpi:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:transparent}
+.kpi.t-bad::before{background:var(--danger)}.kpi.t-good::before{background:var(--ok)}
+.kpi-top{display:flex;align-items:center;gap:8px;color:var(--text-2);font-size:13px;font-weight:600}
+.kpi-top .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-strong)}
+.kpi-val{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.15;margin-top:6px;color:var(--text);white-space:nowrap}
+.kpi.sm .kpi-val{font-size:23px}
+.kpi-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--text-3)}
+.delta{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+.delta.good{background:var(--ok-soft);color:var(--ok)}.delta.bad{background:var(--danger-soft);color:var(--danger)}.delta.eq{background:#f1ece5;color:var(--text-2)}
+.spark{display:block;width:100%;height:44px;margin-top:8px}
+.kpi .hint{font-size:11.5px;color:var(--text-3)}
+
+/* ---------- Gráficos ---------- */
+.chart{width:100%;position:relative}
+.chart svg{display:block;max-width:100%;overflow:visible}
+.ax{font-size:11px;fill:var(--text-3);font-family:var(--font)}
+.ax-strong{font-size:11.5px;fill:var(--text-2);font-weight:600;font-family:var(--font)}
+.gl{stroke:var(--grid);stroke-width:1}
+.base{stroke:#d9cdbf;stroke-width:1}
+.bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow .7s cubic-bezier(.2,.7,.2,1) both}
+.hbar{transform-box:fill-box;transform-origin:0 50%;animation:growx .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes growx{from{transform:scaleX(0)}}
+.draw{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 1.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hx .guide{opacity:0;transition:opacity .12s}
+.hx:hover .guide{opacity:1}
+.hx:hover .bar-f{filter:brightness(.85)}
+.hit{fill:transparent}
+.seg{display:inline-flex;background:#f3ede6;border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--text-2)}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px #2d31281f}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--text-2);margin:0 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:4px;background:var(--c);flex:none}
+.legend i.ln{height:4px;border-radius:2px;width:16px}
+#retLeg span{cursor:pointer;padding:4px 8px;border-radius:8px}
+#retLeg span:hover{background:#f3ede6}
+.tip{position:fixed;z-index:90;pointer-events:none;background:#262a22;color:#fff;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.55;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;max-width:280px}
+.tip.on{opacity:1;transform:none}
+.tip b{font-family:var(--display)}
+.tip .k{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+details.tbl{margin-top:12px;font-size:13px}
+details.tbl summary{cursor:pointer;color:var(--brand-strong);font-weight:600;font-size:12.5px}
+.tw{overflow-x:auto;max-height:420px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;background:var(--surface)}
+td{text-align:right;padding:10px;border-bottom:1px solid #f3ede6;font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:var(--surface-2)}
+
+/* ---------- Medidor ---------- */
+.gauge{display:flex;flex-direction:column;align-items:center;gap:2px}
+.gauge svg{width:200px;height:118px}
+.gauge .big{font-family:var(--display);font-size:32px;font-weight:700;margin-top:-6px}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:8px 0 6px}
+.split div{height:100%;transform-origin:left;animation:growx .8s cubic-bezier(.2,.7,.2,1) both}
+.split-l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-2);gap:10px;align-items:baseline}
+.split-l b{font-family:var(--display);font-size:15px;color:var(--text)}
+.mini-stat{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #f3ede6;font-size:13px;color:var(--text-2)}
+.mini-stat b{font-family:var(--display);font-size:16px;color:var(--text)}
+
+/* ---------- Acciones y alertas ---------- */
+.acts{display:flex;flex-direction:column;gap:12px}
+.act{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);transition:border-color .15s}
+.act:hover{border-color:var(--border-strong)}
+.act .n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--display);font-weight:700;background:var(--brand-soft);color:var(--brand-strong)}
+.act b{display:block;font-size:14.5px;line-height:1.4}
+.act p{margin:5px 0 0;font-size:13px;color:var(--text-2);line-height:1.55}
+.pri{display:inline-block;margin-bottom:6px;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.pri.alta{background:var(--danger-soft);color:var(--danger)}.pri.media{background:var(--warn-soft);color:var(--warn)}.pri.baja{background:var(--info-soft);color:var(--info)}
+.btn{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;background:var(--brand);color:#33382f;white-space:nowrap;text-decoration:none;transition:background .15s,transform .15s}
+.btn:hover{background:#ff8764;transform:translateY(-1px)}
+.btn.ghost{background:var(--surface);border:1px solid var(--border-strong);color:var(--text)}
+.btn.ghost:hover{background:var(--brand-soft)}
+.alert{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:18px 18px 18px 20px;border-radius:14px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.alert::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c)}
+.alert .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--cs);color:var(--c)}
+.alert .lv{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.alert b{display:block;font-size:15px;margin:3px 0 5px;line-height:1.35}
+.alert p{margin:0;font-size:13.5px;color:var(--text-2);line-height:1.55}
+.lv-alerta{--c:var(--danger);--cs:var(--danger-soft)}.lv-atencion{--c:var(--warn);--cs:var(--warn-soft)}.lv-bien{--c:var(--ok);--cs:var(--ok-soft)}.lv-hallazgo{--c:var(--info);--cs:var(--info-soft)}
+.bubble{background:#e7f8ee;border-radius:4px 16px 16px 16px;padding:14px 16px;font-size:14px;line-height:1.6;color:#1f3b2b;border:1px solid #cdebd9}
+.watch{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:var(--warn-soft);color:#7a4a00;font-size:13.5px;line-height:1.55}
+.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.list li{display:flex;gap:11px;font-size:14px;line-height:1.55;color:var(--text-2)}
+.list li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--brand);margin-top:7px}
+
+/* ---------- Embudo ---------- */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch}
+.stage{position:relative;padding:18px 16px 22px;border:1px solid var(--border);background:var(--surface);min-width:0;min-height:150px}
+.stage:first-child{border-radius:14px 0 0 14px}.stage:last-child{border-radius:0 14px 14px 0}
+.stage+.stage{border-left:0;padding-left:32px}
+.stage small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.stage b{display:block;font-family:var(--display);font-size:24px;margin:6px 0 2px}
+.stage .cost{font-size:12px;color:var(--text-2)}
+.stage .fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#ee7d5e1f,#ee7d5e55);transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.7,.2,1) both;z-index:0}
+.stage>*{position:relative;z-index:1}
+.stage>.fill{position:absolute}
+.rate{position:absolute!important;z-index:3!important;right:-21px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:var(--text);color:#fff;display:grid;place-items:center;font-size:10.5px;font-weight:700;box-shadow:0 0 0 3px var(--bg)}
+
+/* ---------- Creativos ---------- */
+.ad{display:flex;flex-direction:column;gap:14px}
+.ad-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ad-top h3{font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+.ad-top h3 i{width:12px;height:12px;border-radius:4px;background:var(--c)}
+.status{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:700}
+.status.act{background:var(--ok-soft);color:var(--ok)}.status.pau{background:#f1ece5;color:var(--text-2)}
+.status i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.share{height:8px;border-radius:5px;background:#f3ede6;overflow:hidden}
+.share div{height:100%;border-radius:5px;transform-origin:left;animation:growx .9s cubic-bezier(.2,.7,.2,1) both}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mgrid div{background:var(--surface-2);border-radius:10px;padding:9px 11px;min-width:0}
+.mgrid small{display:block;font-size:11px;color:var(--text-3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mgrid b{font-family:var(--display);font-size:16px}
+.badge-q{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ok);font-weight:600;margin-top:4px}
+
+/* ---------- Mapa de calor ---------- */
+.heat{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));gap:3px;font-size:12.5px}
+.heat .h{font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;padding:4px 6px;text-align:center}
+.heat .rl{display:flex;align-items:center;font-weight:600;color:var(--text-2)}
+.heat .c{height:42px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-variant-numeric:tabular-nums;transition:transform .15s}
+.heat .c:hover{transform:scale(1.05)}
+.ramp{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text-3);margin-top:12px}
+.ramp i{width:22px;height:10px;border-radius:3px}
+
+/* ---------- Calidad ---------- */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:p}
+.pipe div{position:relative;padding:20px 16px 16px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border)}
+.pipe div::before{counter-increment:p;content:counter(p);position:absolute;top:-12px;left:14px;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#33382f;font-weight:800;font-size:12px;display:grid;place-items:center;box-shadow:0 0 0 3px var(--surface)}
+.pipe b{display:block;font-size:14px;margin:4px 0 5px}
+.pipe p{margin:0;font-size:12.5px;color:var(--text-2);line-height:1.5}
+.pipe small{display:block;font-size:10.5px;font-weight:700;color:var(--brand-strong);letter-spacing:.06em;text-transform:uppercase}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #f3ede6;font-size:14px}
+.checks li:first-child{border-top:0}
+.checks .ok{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ok-soft);color:var(--ok);flex:none}
+.checks .ko{background:var(--danger-soft);color:var(--danger)}
+.checks span.d{margin-left:auto;color:var(--text-3);font-size:12.5px;text-align:right}
+.foot{margin-top:6px;font-size:12px;color:var(--text-3);text-align:center}
+.demo{max-width:1372px;margin:18px auto 0;padding:12px 16px;border-radius:12px;background:var(--warn-soft);color:#7a4a00;font-size:13.5px;border:1px solid #f1d9a8}
+#demo{padding:0 34px}@media (max-width:900px){#demo{padding:0 16px}}
+.err{display:none;padding:18px;border-radius:14px;background:var(--danger-soft);color:var(--danger);font-weight:600}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1280px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.stage,.stage+.stage{border:1px solid var(--border);border-radius:14px!important}.rate{display:none}.pipe{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}}
+@media (max-width:1100px){.g-main{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .page{padding:20px 16px 48px}
+  .g2,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding:22px 20px}.hero h1{font-size:22px}.hero-stats{gap:18px}.hero-stats b{font-size:21px}
+  .head h1{font-size:22px}
+  .pipe,.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){.g4,.g2,.g5{grid-template-columns:1fr}.act{grid-template-columns:auto 1fr}.act .btn{grid-column:1/-1;justify-content:center}.kpi-val{font-size:26px}.hero-stats div{min-width:40%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
+</style>
+</head>
+<body data-ws="meta">
+<script src="plataforma.js"></script>
+<main class="pf-main"><div id="demo"></div><div class="page" id="app"><div class="err" id="err">No se pudieron cargar los datos del tablero.</div></div></main>
+<div class="tip" id="tip" aria-hidden="true"></div>
+
+<script>
+{
+/* ================= utilidades ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(x,d=0)=>x==null||isNaN(x)?'—':Number(x).toLocaleString('es-PE',{minimumFractionDigits:d,maximumFractionDigits:d});
+let MON='S/';
+const S=x=>x==null||isNaN(x)?'—':MON+' '+nf(x,2);
+const P=(x,d=1)=>x==null||isNaN(x)?'—':nf(x,d)+' %';
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DIAS=['dom','lun','mar','mié','jue','vie','sáb'];
+const fd=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return d+' '+MES[m-1]};
+const fdl=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return DIAS[new Date(y,m-1,d).getDay()]+' '+d+' '+MES[m-1]};
+const sum=(a,f)=>a.reduce((t,x)=>t+(f(x)||0),0);
+const copy=(txt,btn)=>{navigator.clipboard.writeText(txt).then(()=>{const o=btn.innerHTML;btn.textContent='¡Copiado!';setTimeout(()=>btn.innerHTML=o,1600)}).catch(()=>{btn.textContent='No se pudo copiar'})};
+const niceMax=v=>{if(!(v>0))return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));const n=v/p;return(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p};
+const PAL=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
+const HEX=['#d9603f','#008f80','#a8781a','#6a5fc4'];
+/* tooltip: el contenido se arma con datos ya escapados; se guarda en data-tip escapado una vez más */
+const T=html=>esc(html);
+
+const IC={
+  home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  spark:'M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',
+  trend:'M3 17l6-6 4 4 8-8M15 7h6v6',
+  funnel:'M3 4h18l-7 8.5V19l-4 2v-8.5z',
+  film:'M4 4h16v16H4zM8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4',
+  users:'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.2a3.5 3.5 0 0 1 0 6.6',
+  alert:'M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
+  shield:'M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6zM9 12l2 2 4-4',
+  coin:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM14.5 9.5c-.5-.9-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2-.6-2.5-1.5M12 6.5v1.5M12 16v1.5',
+  chat:'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z',
+  tag:'M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01',
+  bag:'M6 7h12l1 13H5zM9 7a3 3 0 0 1 6 0',
+  eye:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  play:'M6 4l13 8-13 8z',
+  click:'M9 9l11 4-5 2-2 5zM4 4l2.5 2.5M9 2v3M2 9h3',
+  grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  copy:'M9 9h11v11H9zM5 15H4V4h11v1',
+  check:'M5 12l5 5 9-10',
+  x:'M6 6l12 12M18 6 6 18',
+  info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
+  ok:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12l3 3 5-6',
+  bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z',
+  whats:'M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.3A8.5 8.5 0 1 1 20 11.5z',
+  cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+};
+const icon=(n,s=18)=>`<svg class="icon" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]||IC.spark}"/></svg>`;
+
+/* ================= tooltip ================= */
+const tip=$('tip');
+document.addEventListener('mousemove',e=>{
+  const t=e.target.closest&&e.target.closest('[data-tip]');
+  if(!t){tip.classList.remove('on');return}
+  tip.innerHTML=t.getAttribute('data-tip');tip.classList.add('on');
+  const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY-h-12;
+  if(x+w>innerWidth-8)x=e.clientX-w-14;if(y<8)y=e.clientY+18;
+  tip.style.left=x+'px';tip.style.top=y+'px';
+});
+
+/* ================= gráficos SVG ================= */
+const roundTop=(x,y,w,h,r=4)=>{if(h<=0.5)return'';r=Math.min(r,w/2,h);return`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`};
+const roundRight=(x,y,w,h,r=4)=>{if(w<=0.5)return'';r=Math.min(r,h/2,w);return`M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`};
+const xStep=W=>W<520?10:W<820?5:3;
+
+function spark(vals,color,w=240,h=44){
+  const pts=vals.map((v,i)=>[i,v]).filter(p=>p[1]!=null&&isFinite(p[1]));if(pts.length<2)return'';
+  const mx=Math.max(...pts.map(p=>p[1])),mn=Math.min(...pts.map(p=>p[1]));const rg=mx-mn||1;
+  const X=i=>2+(w-4)*i/(vals.length-1),Y=v=>4+(h-10)*(1-(v-mn)/rg);
+  const d=pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+  const last=pts[pts.length-1],b7=X(vals.length-7)-(w-4)/(vals.length-1)/2;
+  return`<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><rect x="${b7}" y="0" width="${w-b7}" height="${h}" fill="#ee7d5e" opacity=".08" rx="4"/><path d="${d}L${X(last[0])},${h}L${X(pts[0][0])},${h}Z" fill="${color}" opacity=".1"/><path class="draw" d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+function frame(W,H,L,R,T,B,top,fmt,band){
+  const ih=H-T-B,Y=v=>T+ih*(1-v/top);let g='';
+  if(band)g+=`<rect x="${band[0]}" y="${T-20}" width="${band[1]-band[0]}" height="${ih+20}" fill="#ee7d5e" opacity=".08" rx="8"/><text class="ax-strong" x="${(band[0]+band[1])/2}" y="${T-7}" text-anchor="middle" style="fill:var(--brand-strong)">Últimos 7 días</text>`;
+  for(let k=0;k<=4;k++){const v=top*k/4,y=Y(v);g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text class="ax" x="${L-8}" y="${y+4}" text-anchor="end">${fmt(v,true)}</text>`}
+  return g;
+}
+
+/* columnas por día: una serie, un eje */
+function columns(el,{vals,fmt,color,label,H=330}){
+  const W=Math.max(300,el.clientWidth||700),L=52,R=14,T=30,B=30,iw=W-L-R,ih=H-T-B,n=vals.length;
+  const top=niceMax(Math.max(...vals.map(v=>v.v??0))*1.1),Y=v=>T+ih*(1-v/top),slot=iw/n,bw=Math.min(24,slot*.64);
+  let g=frame(W,H,L,R,T,B,top,fmt,[L+slot*(n-7),W-R]);
+  const vs=vals.filter(v=>v.v!=null),avg=sum(vs,v=>v.v)/vs.length,ya=Y(avg);
+  const step=xStep(W);
+  vals.forEach((d,i)=>{
+    const x=L+slot*i,cx=x+slot/2,v=d.v??0,y=Y(v);
+    g+=`<g class="hx" data-tip="${T_(`<b>${fdl(d.f)}</b><br>${label}: <b>${fmt(d.v)}</b>${d.extra||''}`)}"><rect class="hit" x="${x}" y="${T-20}" width="${slot}" height="${ih+20}"/><line class="guide" x1="${cx}" x2="${cx}" y1="${T}" y2="${T+ih}" stroke="var(--text-3)" stroke-width="1"/><path class="bar bar-f" style="animation-delay:${i*14}ms" d="${roundTop(cx-bw/2,y,bw,T+ih-y)}" fill="${color}"/></g>`;
+    if(i%step===0||i===n-1)g+=`<text class="ax" x="${cx}" y="${H-9}" text-anchor="middle">${fd(d.f)}</text>`;
+  });
+  g+=`<line x1="${L}" x2="${W-R}" y1="${ya}" y2="${ya}" stroke="var(--text)" stroke-width="1" opacity=".45" pointer-events="none"/><text class="ax-strong" x="${L+6}" y="${ya-6}" pointer-events="none" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Promedio ${fmt(avg)}</text>`;
+  g+=`<line class="base" x1="${L}" x2="${W-R}" y1="${T+ih}" y2="${T+ih}"/>`;
+  const pk=vals.reduce((a,d,i)=>(d.v??-1)>(vals[a].v??-1)?i:a,0);
+  g+=`<text class="ax-strong" x="${L+slot*pk+slot/2}" y="${Y(vals[pk].v)-7}" text-anchor="middle" pointer-events="none" style="fill:var(--text)">${fmt(vals[pk].v)}</text>`;
+  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)} por día">${g}</svg>`;
+}
+const T_=html=>esc(html);
+
+/* línea por día: tasas y costos */
+function line(el,{vals,fmt,color,label,H=330}){
+  const W=Math.max(300,el.clientWidth||700),L=52,R=54,T=30,B=30,iw=W-L-R,ih=H-T-B,n=vals.length;
+  const top=niceMax(Math.max(...vals.map(v=>v.v??0))*1.12),Y=v=>T+ih*(1-v/top),X=i=>L+iw*i/(n-1),slot=iw/(n-1);
+  let g=frame(W,H,L,R,T,B,top,fmt,[X(n-7)-slot/2,W-R+8]);
+  let p='',on=false;vals.forEach((d,i)=>{if(d.v==null){on=false;return}p+=(on?'L':'M')+X(i).toFixed(1)+','+Y(d.v).toFixed(1);on=true});
+  const fi=vals.findIndex(d=>d.v!=null),li=vals.length-1-[...vals].reverse().findIndex(d=>d.v!=null);
+  g+=`<path d="${p}L${X(li)},${T+ih}L${X(fi)},${T+ih}Z" fill="${color}" opacity=".1"/><path class="draw" d="${p}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const step=xStep(W);
+  vals.forEach((d,i)=>{const x=X(i);
+    g+=`<g class="hx" data-tip="${T_(`<b>${fdl(d.f)}</b><br>${label}: <b>${fmt(d.v)}</b>${d.extra||''}`)}"><rect class="hit" x="${x-slot/2}" y="${T-20}" width="${slot}" height="${ih+20}"/><line class="guide" x1="${x}" x2="${x}" y1="${T}" y2="${T+ih}" stroke="var(--text-3)"/>${d.v==null?'':`<circle class="guide" cx="${x}" cy="${Y(d.v)}" r="5" fill="${color}" stroke="#fff" stroke-width="2"/>`}</g>`;
+    if(i%step===0||i===n-1)g+=`<text class="ax" x="${x}" y="${H-9}" text-anchor="middle">${fd(d.f)}</text>`});
+  g+=`<circle cx="${X(li)}" cy="${Y(vals[li].v)}" r="5" fill="${color}" stroke="#fff" stroke-width="2" pointer-events="none"/><text class="ax-strong" x="${X(li)+9}" y="${Y(vals[li].v)+4}" style="fill:var(--text)" pointer-events="none">${fmt(vals[li].v)}</text>`;
+  g+=`<line class="base" x1="${L}" x2="${W-R}" y1="${T+ih}" y2="${T+ih}"/>`;
+  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)} por día">${g}</svg>`;
+}
+
+/* curvas de retención: varias series en el mismo eje */
+function retention(el,ads,hi=-1,anim=true){
+  const W=Math.max(300,el.clientWidth||700),H=300,L=52,R=24,T=16,B=34,iw=W-L-R,ih=H-T-B;
+  const xs=['25 %','50 %','75 %','95 %','100 %'];
+  const top=niceMax(Math.max(...ads.flatMap(a=>a.retencion))*1.1),X=i=>L+iw*i/(xs.length-1),Y=v=>T+ih*(1-v/top);
+  let g='';
+  for(let k=0;k<=4;k++){const v=top*k/4,y=Y(v);g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text class="ax" x="${L-8}" y="${y+4}" text-anchor="end">${nf(v,0)} %</text>`}
+  xs.forEach((t,i)=>g+=`<text class="ax" x="${X(i)}" y="${H-12}" text-anchor="${i===0?'start':i===xs.length-1?'end':'middle'}">${t} del video</text>`);
+  const order=ads.map((a,k)=>k).sort((a,b)=>(a===hi)-(b===hi)||b-a);
+  order.forEach(k=>{const a=ads[k],dim=hi>=0&&hi!==k,d=a.retencion.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join('');
+    g+=`<path d="${d}" fill="none" stroke="${PAL[k]}" stroke-width="${k===0||hi===k?3:2}" stroke-linejoin="round" stroke-linecap="round" opacity="${dim?.12:1}" class="${anim?'draw':''}"/>`;
+    a.retencion.forEach((v,i)=>g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${k===0?5:4}" fill="${PAL[k]}" stroke="#fff" stroke-width="2" opacity="${dim?.12:1}" data-tip="${T_(`<span class='k' style='background:${HEX[k]}'></span><b>${esc(a.nombre)}</b><br>Al ${xs[i]} del video sigue viendo: <b>${P(v)}</b> de las impresiones`)}"/>`)});
+  g+=`<line class="base" x1="${L}" x2="${W-R}" y1="${T+ih}" y2="${T+ih}"/>`;
+  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Curvas de retención por anuncio">${g}</svg>`;
+}
+
+/* barras horizontales: % gasto y % conversaciones por edad */
+function ageBars(el,rows){
+  const W=Math.max(300,el.clientWidth||600),L=56,R=62,rowH=48,T=4,H=T+rows.length*rowH+4,iw=W-L-R;
+  const top=niceMax(Math.max(...rows.flatMap(r=>[r.pctGasto,r.pctConv]))*1.05),X=v=>iw*v/top;
+  let g='';
+  for(let k=0;k<=4;k++){const x=L+iw*k/4;g+=`<line class="gl" x1="${x}" x2="${x}" y1="${T}" y2="${H-4}"/>`}
+  rows.forEach((r,i)=>{const y=T+i*rowH,bh=15;
+    g+=`<g data-tip="${T_(`<b>${r.segmento} años</b><br><span class='k' style='background:${HEX[0]}'></span>Gasto: <b>${P(r.pctGasto)}</b> (${S(r.gasto)})<br><span class='k' style='background:${HEX[1]}'></span>Conversaciones: <b>${P(r.pctConv)}</b> (${nf(r.conversaciones)})<br>Costo por conversación: <b>${S(r.costoConversacion)}</b>`)}"><rect class="hit" x="0" y="${y}" width="${W}" height="${rowH}"/>`+
+    `<text class="ax-strong" x="0" y="${y+rowH/2+3}">${r.segmento}</text>`+
+    `<path class="hbar" style="animation-delay:${i*60}ms" d="${roundRight(L,y+7,X(r.pctGasto),bh)}" fill="${PAL[0]}"/><text class="ax" x="${L+X(r.pctGasto)+6}" y="${y+7+bh-3}">${P(r.pctGasto)}</text>`+
+    `<path class="hbar" style="animation-delay:${i*60+30}ms" d="${roundRight(L,y+7+bh+2,X(r.pctConv),bh)}" fill="${PAL[1]}"/><text class="ax" x="${L+X(r.pctConv)+6}" y="${y+7+bh*2-1}">${P(r.pctConv)}</text></g>`});
+  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Porcentaje del gasto y de las conversaciones por edad">${g}</svg>`;
+}
+
+/* medidor de ritmo del presupuesto (0 a 120 %) */
+function gauge(pct){
+  const cx=100,cy=104,r=82,ang=v=>Math.PI*(1-Math.max(0,Math.min(v,120))/120),pt=(a,rr=r)=>[cx+rr*Math.cos(a),cy-rr*Math.sin(a)];
+  const s=pt(Math.PI),e=pt(ang(pct)),z=pt(0),m0=pt(ang(100),r-12),m1=pt(ang(100),r+12),lb=pt(ang(100),r-30);
+  const col=pct<85?'var(--warn)':pct>110?'var(--danger)':'var(--ok)';
+  return`<svg viewBox="0 0 200 118" role="img" aria-label="Ritmo del presupuesto ${nf(pct,1)} por ciento"><path d="M${s}A${r},${r} 0 0 1 ${z}" fill="none" stroke="#f1ece5" stroke-width="16" stroke-linecap="round"/><path class="draw" d="M${s}A${r},${r} 0 0 1 ${e}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round"/><line x1="${m0[0]}" y1="${m0[1]}" x2="${m1[0]}" y2="${m1[1]}" stroke="var(--text)" stroke-width="2"/><text class="ax" x="${lb[0]}" y="${lb[1]}" text-anchor="middle">100 %</text></svg>`;
+}
+
+/* ================= vistas ================= */
+const VIEWS=[
+  {sec:'Hoy',items:[{id:'mando',ic:'home',t:'Centro de mando'},{id:'analisis',ic:'spark',t:'Análisis de la IA'}]},
+  {sec:'Rendimiento',items:[{id:'tendencia',ic:'trend',t:'Tendencia diaria'},{id:'embudo',ic:'funnel',t:'Embudo de ventas'}]},
+  {sec:'Contenido',items:[{id:'creativos',ic:'film',t:'Creativos y retención'}]},
+  {sec:'Público',items:[{id:'audiencia',ic:'users',t:'Audiencia'}]},
+  {sec:'Control',items:[{id:'alertas',ic:'alert',t:'Alertas y reglas',badge:true},{id:'calidad',ic:'shield',t:'Calidad de datos'}]},
+];
+let D=null,A=null,cur='mando',metric='conversaciones',hiAd=-1;
+
+const KP={
+  gasto:{t:'Inversión',ic:'coin',f:S,dir:0,s:d=>d.gasto},
+  conversaciones:{t:'Conversaciones',ic:'chat',f:x=>nf(x),dir:1,s:d=>d.conversaciones},
+  costoConversacion:{t:'Costo por conversación',ic:'tag',f:S,dir:-1,s:d=>d.conversaciones?d.gasto/d.conversaciones:null},
+  compras:{t:'Compras',ic:'bag',f:x=>nf(x),dir:1,s:d=>d.compras},
+  costoCompra:{t:'Costo por compra',ic:'tag',f:S,dir:-1,s:d=>d.compras?d.gasto/d.compras:null},
+  hookRate:{t:'Hook rate',ic:'eye',f:x=>P(x),dir:1,s:d=>d.impresiones?d.vistas3s/d.impresiones*100:null,h:'Vistas de 3 s ÷ impresiones'},
+  holdRate:{t:'Hold rate',ic:'play',f:x=>P(x),dir:1,s:d=>d.vistas3s?d.thruplay/d.vistas3s*100:null,h:'ThruPlay ÷ vistas de 3 s'},
+  ctrEnlace:{t:'CTR de enlace',ic:'click',f:x=>P(x,2),dir:1,s:d=>d.impresiones?d.clics/d.impresiones*100:null,h:'Clics al enlace ÷ impresiones'},
+  cpm:{t:'CPM',ic:'grid',f:S,dir:-1,s:d=>d.impresiones?d.gasto/d.impresiones*1000:null,h:'Costo por mil impresiones'},
+};
+const deltaOf=k=>{const c=k.cambio7,dir=KP[k.id].dir;if(c==null||Math.abs(c)<1)return{cl:'eq',t:'= sin cambio',tone:''};
+  const good=dir===0?null:(c>0)===(dir>0);return{cl:good==null?'eq':good?'good':'bad',t:(c>0?'▲ ':'▼ ')+nf(Math.abs(c),1)+' %',tone:good==null?'':good?'t-good':'t-bad'}};
+
+function kpiCard(k,big){
+  const d=KP[k.id],dl=deltaOf(k),col=dl.cl==='bad'?'#c43c2c':dl.cl==='good'?'#1f8a5b':'#d9603f';
+  return`<div class="card kpi ${big?'':'sm'} ${dl.tone}"><div class="kpi-top"><span class="ic">${icon(d.ic,16)}</span>${d.t}</div>
+  <div class="kpi-val num" data-count="${k.valor30}" data-id="${k.id}">${d.f(k.valor30)}</div>
+  <div class="kpi-row"><span class="delta ${dl.cl}" data-tip="${T_(`<b>Semana contra semana</b><br>Últimos 7 días: <b>${d.f(k.valor7)}</b><br>7 días previos: <b>${d.f(k.previo7)}</b>`)}">${dl.t}</span><span>7 días: ${d.f(k.valor7)}</span></div>
+  ${spark(D.dias.map(d.s),col)}${d.h?`<span class="hint">${d.h}</span>`:''}</div>`;
+}
+function head(eb,t,sub,extra=''){return`<div class="head"><div><p class="eyebrow">${eb}</p><h1>${t}</h1>${sub?`<p class="sub">${sub}</p>`:''}</div>${extra}</div>`}
+const chips=()=>`<div class="chips"><span class="chip">${icon('cal',14)} ${fd(D.rango.desde)} – ${fd(D.rango.hasta)}</span><span class="chip ${D.calidadOk?'':'bad'}"><span class="dot"></span>Datos verificados ${D.controles.filter(c=>c.ok).length}/${D.controles.length}</span><span class="chip">${icon('shield',14)} Meta: solo lectura</span></div>`;
+
+const METRICS={
+  conversaciones:{t:'Conversaciones',type:'col',f:v=>nf(v),c:'var(--s1)',v:d=>d.conversaciones},
+  compras:{t:'Compras',type:'col',f:v=>nf(v),c:'var(--s2)',v:d=>d.compras},
+  gasto:{t:'Inversión',type:'col',f:(v,ax)=>ax?MON+' '+nf(v,v<10&&v%1?1:0):S(v),c:'var(--s4)',v:d=>d.gasto},
+  costo:{t:'Costo por conversación',type:'line',f:(v,ax)=>ax?MON+' '+nf(v,2):S(v),c:'var(--s3)',v:d=>d.conversaciones?d.gasto/d.conversaciones:null},
+  hook:{t:'Hook rate',type:'line',f:(v,ax)=>P(v,ax?0:1),c:'var(--s1)',v:d=>d.impresiones?d.vistas3s/d.impresiones*100:null},
+  ctr:{t:'CTR',type:'line',f:(v,ax)=>P(v,ax?0:2),c:'var(--s2)',v:d=>d.ctrTodos},
+};
+const extraOf=d=>`<br><span style="opacity:.75">${nf(d.conversaciones)} conv. · ${nf(d.compras)} compras · ${S(d.gasto)}</span>`;
+function drawMain(){
+  const el=$('mainChart');if(!el)return;const m=METRICS[metric];
+  (m.type==='col'?columns:line)(el,{vals:D.dias.map(d=>({f:d.fecha,v:m.v(d),extra:extraOf(d)})),fmt:m.f,color:m.c,label:m.t});
+  $('mainTbl').innerHTML=`<table><thead><tr><th>Día</th><th>${m.t}</th><th>Conversaciones</th><th>Compras</th><th>Inversión</th></tr></thead><tbody>${D.dias.map(d=>`<tr><td>${fdl(d.fecha)}</td><td>${m.f(m.v(d))}</td><td>${nf(d.conversaciones)}</td><td>${nf(d.compras)}</td><td>${S(d.gasto)}</td></tr>`).join('')}</tbody></table>`;
+}
+const actRow=(a,i,full)=>`<div class="act"><span class="n">${i+1}</span><div><span class="pri ${esc(a.prioridad)}">Prioridad ${esc(a.prioridad)}</span><b>${esc(a.que)}</b><p>${esc(a.por_que)}</p>${full&&a.orden?`<p style="font-size:12.5px;color:var(--text-3)">Orden para pegar en tu asistente: «${esc(a.orden)}»</p>`:''}</div>${a.orden?`<button class="btn ${full?'':'ghost'}" type="button" data-orden="${i}">${icon('copy',15)} Copiar orden</button>`:'<span></span>'}</div>`;
+
+function vMando(){
+  const t=D.total,u=D.ultimos7,p=D.previos7,kp=id=>D.kpis.find(k=>k.id===id);
+  const dc=kp('compras'),dv=kp('conversaciones'),dcc=kp('costoConversacion');
+  const fb=D.plataformas.find(x=>x.plataforma==='facebook')||{},ig=D.plataformas.find(x=>x.plataforma==='instagram')||{};
+  const arrow=(c,dir)=>{const good=(c>=0)===(dir>0);return`<em class="${Math.abs(c)<1?'':good?'good':'bad'}">${c>=0?'▲':'▼'} ${nf(Math.abs(c),1)} %`};
+  return`
+  <section class="hero"><img class="mark" src="${PF.logo()||PF.ini(D.marca)}" alt=""><span class="tag"><i></i>Análisis de la IA · ${fdl(A?.fecha||D.generado)}</span>
+    <h1>${esc(A?.titular||`${nf(t.conversaciones)} conversaciones en 30 días`)}</h1>
+    <p>${esc((A?.resumen||[])[0]||'')}</p>
+    <div class="hero-stats">
+      <div><small>Conversaciones · 7 días</small><b class="num">${nf(u.conversaciones)}</b>${arrow(dv.cambio7,1)} vs ${nf(p.conversaciones)}</em></div>
+      <div><small>Compras · 7 días</small><b class="num">${nf(u.compras)}</b>${arrow(dc.cambio7,1)} vs ${nf(p.compras)}</em></div>
+      <div><small>Costo por conversación</small><b class="num">${S(u.costoConversacion)}</b>${arrow(dcc.cambio7,-1)} vs ${S(p.costoConversacion)}</em></div>
+      <div><small>Inversión · 7 días</small><b class="num">${S(u.gasto)}</b><em>de ${S(D.presupuestoDiario*7)} posibles</em></div>
+    </div></section>
+  <div class="grid g4">${['gasto','conversaciones','costoConversacion','compras'].map(id=>kpiCard(kp(id),true)).join('')}</div>
+  <div class="grid g5">${['costoCompra','hookRate','holdRate','ctrEnlace','cpm'].map(id=>kpiCard(kp(id),false)).join('')}</div>
+  <div class="grid g-main">
+    <div class="card"><div class="card-head"><div><h2>Día a día · últimos 30 días</h2><p class="cap">Elige el indicador. Pasa el cursor por cada día para ver el detalle.</p></div>
+      <div class="seg" id="metricSeg">${Object.entries(METRICS).map(([k,m])=>`<button type="button" data-m="${k}" class="${k===metric?'on':''}">${m.t}</button>`).join('')}</div></div>
+      <div class="chart" id="mainChart"></div>
+      <details class="tbl"><summary>Ver los datos en tabla</summary><div class="tw" id="mainTbl"></div></details></div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><h2>Ritmo del presupuesto</h2><p class="cap">Gasto diario promedio de la última semana frente a ${S(D.presupuestoDiario)} diarios.</p>
+        <div class="gauge">${gauge(D.ritmo7)}<span class="big num">${P(D.ritmo7)}</span><span class="cap" style="margin:0">${S(u.gasto/7)} al día en promedio</span></div></div>
+      <div class="card"><h2>Dónde se invierte</h2><p class="cap">Gasto de 30 días por plataforma.</p>
+        <div class="split"><div style="width:${fb.pctGasto}%;background:var(--s4)" data-tip="${T_(`<b>Facebook</b><br>${P(fb.pctGasto)} del gasto · ${S(fb.gasto)}`)}"></div><div style="width:${ig.pctGasto}%;background:var(--s1);animation-delay:.15s" data-tip="${T_(`<b>Instagram</b><br>${P(ig.pctGasto)} del gasto · ${S(ig.gasto)}`)}"></div></div>
+        <div class="split-l"><span class="legend" style="margin:0"><span><i style="--c:var(--s4)"></i>Facebook <b class="num">${P(fb.pctGasto)}</b></span></span><span class="legend" style="margin:0"><span><i style="--c:var(--s1)"></i>Instagram <b class="num">${P(ig.pctGasto)}</b></span></span></div>
+        <div class="mini-stat" style="margin-top:12px"><span>Alcance</span><b class="num">${nf(t.alcance)}</b></div>
+        <div class="mini-stat"><span>Frecuencia</span><b class="num">${nf(t.frecuencia,2)}</b></div>
+        <div class="mini-stat"><span>Impresiones</span><b class="num">${nf(t.impresiones)}</b></div></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-head"><div><h2>Qué hacer hoy</h2><p class="cap">Lo propone la IA con las cifras del día. Nada cambia en Meta sin tu aprobación.</p></div><a class="btn ghost" href="#analisis">${icon('spark',15)} Ver el análisis completo</a></div><div class="acts">${(A?.acciones||[]).map((a,i)=>actRow(a,i,false)).join('')||'<p class="cap">El análisis de hoy aún no está listo.</p>'}</div></div>`;
+}
+
+function vAnalisis(){
+  if(!A)return head('Análisis de la IA','El análisis de hoy aún no está listo','');
+  return head('Análisis de la IA · '+fdl(A.fecha||D.generado),esc(A.titular),'Escrito por tu asistente de IA. Todas las cifras salen del cálculo verificado del tablero.',chips())+`
+  <div class="grid g-main">
+    <div class="card"><h2>Resumen del día</h2><p class="cap">Lo esencial de la cuenta en un minuto.</p><ul class="list">${(A.resumen||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+      ${A.vigilar?`<div class="watch" style="margin-top:18px">${icon('eye',20)}<div><b>Qué vigilar</b><br>${esc(A.vigilar)}</div></div>`:''}</div>
+    <div class="card"><h2>Mensaje para la clienta</h2><p class="cap">Listo para enviar por WhatsApp.</p>${A.mensaje_cliente?`<div class="bubble">${esc(A.mensaje_cliente)}</div><button class="btn" type="button" id="cpCli" style="margin-top:14px">${icon('whats',16)} Copiar mensaje</button>`:'<p class="cap">Sin mensaje hoy.</p>'}</div>
+  </div>
+  <div class="card"><h2>Acciones recomendadas</h2><p class="cap">Si una acción cambia algo en Meta, copia la orden y pégala en tu asistente con el conector de Meta: te pedirá confirmación antes de aplicarla.</p><div class="acts">${(A.acciones||[]).map((a,i)=>actRow(a,i,true)).join('')}</div></div>
+  <p class="foot">${esc(A.fuente||'')}</p>`;
+}
+
+function vTendencia(){
+  const rows=[['Inversión','gasto',S,0],['Conversaciones','conversaciones',x=>nf(x),1],['Costo por conversación','costoConversacion',S,-1],['Compras','compras',x=>nf(x),1],['Costo por compra','costoCompra',S,-1],['Impresiones','impresiones',x=>nf(x),0],['Clics al enlace','clics',x=>nf(x),1],['CTR (todos los clics)','ctrTodos',x=>P(x,2),1],['CTR de enlace','ctrEnlace',x=>P(x,2),1],['CPM','cpm',S,-1],['CPC','cpc',S,-1],['Hook rate','hookRate',x=>P(x),1],['Hold rate','holdRate',x=>P(x),1]];
+  const tr=rows.map(([l,k,f,dir])=>{const a=D.ultimos7[k],b=D.previos7[k],c=b?(a-b)/b*100:null;let cl='eq',t='—';
+    if(c!=null){t=(Math.abs(c)<1?'= ':c>0?'▲ ':'▼ ')+nf(Math.abs(c),1)+' %';if(Math.abs(c)>=1&&dir!==0)cl=(c>0)===(dir>0)?'good':'bad'}
+    return`<tr><td>${l}</td><td>${f(b)}</td><td><b>${f(a)}</b></td><td><span class="delta ${cl}">${t}</span></td></tr>`}).join('');
+  const sm=[['Inversión','gasto'],['Conversaciones','conversaciones'],['Compras','compras'],['Costo por conversación','costo']];
+  return head('Tendencia diaria','Cómo se movió la cuenta en 30 días','Cada gráfico tiene su propia escala. La franja naranja marca la última semana.',chips())+`
+  <div class="grid g2">${sm.map(([t,k])=>`<div class="card"><h2>${t} por día</h2><p class="cap">${fd(D.rango.desde)} – ${fd(D.rango.hasta)}</p><div class="chart" data-small="${k}"></div></div>`).join('')}</div>
+  <div class="card"><h2>Semana contra semana</h2><p class="cap">Últimos 7 días frente a los 7 anteriores. Verde mejora, rojo empeora, gris es neutral.</p><div class="tw"><table><thead><tr><th>Indicador</th><th>7 días previos</th><th>Últimos 7 días</th><th>Cambio</th></tr></thead><tbody>${tr}</tbody></table></div></div>`;
+}
+function drawSmall(){document.querySelectorAll('[data-small]').forEach(el=>{const m=METRICS[el.dataset.small];(m.type==='col'?columns:line)(el,{vals:D.dias.map(d=>({f:d.fecha,v:m.v(d),extra:extraOf(d)})),fmt:m.f,color:m.c,label:m.t,H:240})})}
+
+function vEmbudo(){
+  const t=D.total,st=D.embudo,costs=[`CPM ${S(t.cpm)}`,`${S(t.gasto/t.vistas3s)} cada una`,`${S(t.gasto/t.thruplay)} cada uno`,`CPC ${S(t.cpc)}`,`${S(t.costoConversacion)} cada una`,`${S(t.costoCompra)} cada una`];
+  const names=['Hook rate','Hold rate','Clic al enlace','Escriben por WhatsApp','Compran'],mx=st[0].valor;
+  const flow=st.map((s,i)=>{const r=i<st.length-1&&s.valor?st[i+1].valor/s.valor*100:null,h=Math.max(5,Math.sqrt(s.valor/mx)*100);
+    return`<div class="stage" data-tip="${T_(`<b>${s.etapa}</b>: ${nf(s.valor)}${r!=null?`<br>Pasa a la siguiente etapa: <b>${P(r)}</b>`:''}<br>Costo: ${costs[i]}`)}"><div class="fill" style="height:${h}%;animation-delay:${i*90}ms"></div><small>${s.etapa}</small><b class="num">${nf(s.valor)}</b><span class="cost">${costs[i]}</span>${r!=null?`<span class="rate">${nf(r,r<10?1:0)}%</span>`:''}</div>`}).join('');
+  const conv=st.slice(1).map((s,i)=>({n:names[i],v:st[i].valor?s.valor/st[i].valor*100:0,from:st[i].etapa,to:s.etapa})),mxr=Math.max(...conv.map(c=>c.v));
+  return head('Embudo de ventas','De la impresión a la compra','Últimos 30 días. El círculo entre etapas es el porcentaje que avanza; el relleno se dibuja en escala de raíz cuadrada para que las etapas pequeñas se vean.',chips())+`
+  <div class="card"><h2>Embudo completo</h2><p class="cap">Cuántas personas hay en cada etapa y cuánto cuesta cada una.</p><div class="flow">${flow}</div></div>
+  <div class="grid g2">
+    <div class="card"><h2>Tasa de paso por etapa</h2><p class="cap">Qué porcentaje avanza de una etapa a la siguiente.</p>
+      ${conv.map((c,i)=>`<div style="margin:14px 0"><div class="split-l"><span>${c.n} <span style="color:var(--text-3)">· ${c.to} ÷ ${c.from}</span></span><b class="num">${P(c.v)}</b></div><div class="share" style="margin-top:7px"><div style="width:${c.v/mxr*100}%;background:var(--s1);animation-delay:${i*80}ms"></div></div></div>`).join('')}</div>
+    <div class="card"><h2>Lectura rápida</h2><p class="cap">Lo que dice el embudo en palabras simples.</p><ul class="list">
+      <li>De cada 100 impresiones, ${nf(t.hookRate,0)} ven al menos 3 segundos del video.</li>
+      <li>De quienes pasan los 3 segundos, ${nf(t.holdRate,0)} de cada 100 llegan a ThruPlay.</li>
+      <li>Cada conversación por WhatsApp costó ${S(t.costoConversacion)} y cada compra registrada, ${S(t.costoCompra)}.</li>
+      <li>De cada 100 conversaciones, ${nf(t.compras/t.conversaciones*100,0)} terminan en una compra que Meta registra.</li></ul></div>
+  </div>`;
+}
+
+function vCreativos(){
+  const ads=D.anuncios,a1=ads[0];
+  const cards=ads.map((a,k)=>`<div class="card ad"><div class="ad-top"><div><h3><i style="--c:${PAL[k]}"></i>${esc(a.nombre)}</h3>${a.calidad==='ABOVE_AVERAGE'?`<span class="badge-q">${icon('ok',14)} Calidad sobre el promedio</span>`:''}</div><span class="status ${a.estado==='ACTIVE'?'act':'pau'}"><i></i>${a.estado==='ACTIVE'?'Activo':'Pausado'}</span></div>
+    <div><div class="split-l"><span>Participación en el gasto</span><b class="num">${P(a.participacion)}</b></div><div class="share" style="margin-top:6px"><div style="width:${a.participacion}%;background:${PAL[k]};animation-delay:${k*90}ms"></div></div></div>
+    <div class="mgrid"><div><small>Inversión</small><b class="num">${S(a.gasto)}</b></div><div><small>Conversaciones</small><b class="num">${nf(a.conversaciones)}</b></div><div><small>Costo por conv.</small><b class="num">${S(a.costoConversacion)}</b></div><div><small>Compras</small><b class="num">${nf(a.compras)}</b></div>
+    <div><small>CTR</small><b class="num">${P(a.ctrTodos,2)}</b></div><div><small>Frecuencia</small><b class="num">${nf(a.frecuencia,2)}</b></div><div><small>Llegan al 25 %</small><b class="num">${P(a.ganchoP25)}</b></div><div><small>Ven completo</small><b class="num">${P(a.completan)}</b></div></div>
+    <p class="note" style="margin:0">${nf(a.impresiones)} impresiones${a.impresiones<500?' · muestra chica: tómalo solo como referencia':''}</p></div>`).join('');
+  return head('Creativos y retención',`${esc(a1.nombre)} se lleva el ${nf(a1.participacion,1)} % del gasto`,'Retención, costo y resultados de cada anuncio en los últimos 30 días.',chips())+`
+  <div class="card"><h2>Curva de retención por anuncio</h2><p class="cap">De cada 100 impresiones, cuántas siguen viendo el video en cada punto. Pasa el cursor por un nombre para resaltarlo.</p>
+    <div class="legend" id="retLeg">${ads.map((a,k)=>`<span data-k="${k}"><i class="ln" style="--c:${PAL[k]}"></i>${esc(a.nombre)}${a.estado==='ACTIVE'?'':' (pausado)'}</span>`).join('')}</div>
+    <div class="chart" id="retChart"></div>
+    <p class="note">Los anuncios con menos de 500 impresiones tienen curvas poco confiables: con tan pocas vistas, unas cuantas personas mueven mucho el porcentaje.</p></div>
+  <div class="grid g2">${cards}</div>`;
+}
+
+function vAudiencia(){
+  const G={female:'Mujeres',male:'Hombres',unknown:'Sin dato'};
+  const may=D.edades.filter(e=>['45-54','55-64','65+'].includes(e.segmento));
+  const maxC=Math.max(...D.edadGenero.flatMap(r=>r.celdas.map(c=>c.conversaciones)))||1;
+  const RAMP=['#fbefe9','#f6cfbe','#eda587','#d9785a','#b9533a'],shade=v=>RAMP[Math.min(4,Math.floor(v/maxC*4.999))];
+  const heat=`<div class="heat"><span></span>${['female','male','unknown'].map(g=>`<span class="h">${G[g]}</span>`).join('')}${D.edadGenero.map(r=>`<span class="rl">${r.edad}</span>${r.celdas.map(c=>{const bg=shade(c.conversaciones),dark=RAMP.indexOf(bg)>=3;return`<span class="c" style="background:${bg};color:${dark?'#fff':'var(--text)'}" data-tip="${T_(`<b>${G[c.genero]} · ${r.edad} años</b><br>Conversaciones: <b>${nf(c.conversaciones)}</b><br>Gasto: <b>${S(c.gasto)}</b>${c.conversaciones?`<br>Costo por conversación: <b>${S(c.gasto/c.conversaciones)}</b>`:''}`)}">${nf(c.conversaciones)}</span>`}).join('')}`).join('')}</div>
+    <div class="ramp">Menos ${RAMP.map(c=>`<i style="background:${c}"></i>`).join('')} Más conversaciones</div>`;
+  const gen=D.generos;
+  const bar=key=>`<div class="split">${gen.map((g,i)=>`<div style="width:${g[key]}%;background:${PAL[i]};animation-delay:${i*.1}s" data-tip="${T_(`<b>${G[g.segmento]}</b><br>${key==='pctGasto'?'Gasto':'Conversaciones'}: <b>${P(g[key])}</b>`)}"></div>`).join('')}</div>`;
+  const pl=D.plataformas.map((p,i)=>`<div class="mini-stat"><span class="legend" style="margin:0;align-items:flex-start"><span style="align-items:flex-start"><i style="--c:${i?'var(--s1)':'var(--s4)'};margin-top:3px"></i><span><b style="font-size:14px">${p.plataforma==='facebook'?'Facebook':'Instagram'}</b><br><span style="font-size:12px;color:var(--text-3)">${P(p.pctGasto)} del gasto · CTR ${P(p.ctrTodos,2)}</span></span></span></span><span style="text-align:right"><b class="num">${S(p.costoConversacion)}</b><br><span style="font-size:12px;color:var(--text-3)">por conversación · ${nf(p.conversaciones)} en total</span></span></div>`).join('');
+  return head('Audiencia',`Mayores de 45: ${nf(sum(may,e=>e.pctGasto),0)} % del gasto y ${nf(sum(may,e=>e.pctConv),0)} % de las conversaciones`,'Quién ve los anuncios y quién escribe por WhatsApp, en los últimos 30 días.',chips())+`
+  <div class="grid g-main">
+    <div class="card"><h2>Gasto y conversaciones por edad</h2><p class="cap">Si la barra verde supera a la naranja, esa edad conversa más de lo que cuesta.</p>
+      <div class="legend"><span><i style="--c:var(--s1)"></i>% del gasto</span><span><i style="--c:var(--s2)"></i>% de las conversaciones</span></div><div class="chart" id="ageChart"></div>
+      <details class="tbl"><summary>Ver los datos en tabla</summary><div class="tw"><table><thead><tr><th>Edad</th><th>Gasto</th><th>% gasto</th><th>Conversaciones</th><th>% conv.</th><th>Costo conv.</th></tr></thead><tbody>${D.edades.map(e=>`<tr><td>${e.segmento}</td><td>${S(e.gasto)}</td><td>${P(e.pctGasto)}</td><td>${nf(e.conversaciones)}</td><td>${P(e.pctConv)}</td><td>${S(e.costoConversacion)}</td></tr>`).join('')}</tbody></table></div></details></div>
+    <div class="card"><h2>Conversaciones por edad y género</h2><p class="cap">Cada celda es el número de conversaciones por WhatsApp.</p>${heat}</div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h2>Mujeres y hombres</h2><p class="cap">Reparto del gasto y de las conversaciones.</p>
+      <div class="legend">${gen.map((g,i)=>`<span><i style="--c:${PAL[i]}"></i>${G[g.segmento]}</span>`).join('')}</div>
+      <div class="split-l"><span>Gasto</span></div>${bar('pctGasto')}<div class="split-l" style="margin-top:12px"><span>Conversaciones</span></div>${bar('pctConv')}
+      <div style="margin-top:10px">${gen.map(g=>`<div class="mini-stat"><span>${G[g.segmento]}</span><span><b class="num">${S(g.costoConversacion)}</b> por conversación</span></div>`).join('')}</div></div>
+    <div class="card"><h2>Facebook e Instagram</h2><p class="cap">Costo por conversación en cada plataforma.</p>${pl}</div>
+  </div>`;
+}
+
+function vAlertas(){
+  const LV={alerta:['Alerta','alert'],atencion:['Atención','alert'],bien:['Va bien','ok'],hallazgo:['Hallazgo','bulb']};
+  return head('Alertas y reglas',`${D.alertas.length} señales en la cuenta hoy`,'Cada mañana las reglas revisan caídas de CTR o de compras, alzas de costo, gancho débil, fatiga, anuncios sin entrega y ritmo del presupuesto.',chips())+`
+  <div class="grid g2">${D.alertas.map(a=>{const[l,ic]=LV[a.nivel]||['Aviso','info'];return`<div class="alert lv-${esc(a.nivel)}"><span class="ic">${icon(ic,20)}</span><div><span class="lv">${l}</span><b>${esc(a.titulo)}</b><p>${esc(a.detalle)}</p>${a.orden?`<button class="btn ghost" style="margin-top:12px" type="button" data-copy="${esc(a.orden)}">${icon('copy',15)} Copiar orden</button>`:''}</div></div>`}).join('')||'<div class="card">Sin alertas hoy.</div>'}</div>`;
+}
+
+function vCalidad(){
+  const steps=[['7:00 a. m. · nube','Tu asistente lee Meta Ads','Seis consultas de solo lectura con el MCP de Meta Ads. No puede crear, pausar ni editar nada.'],['Cálculo','Un script calcula','Todas las cifras y reglas salen de un programa fijo, no de la IA.'],['Control','5 cruces de datos','Si el gasto o las conversaciones no cuadran entre consultas, no se publica.'],['Análisis','La IA escribe','Titular, acciones y mensaje para la clienta, solo con cifras verificadas.'],['Publicación','GitHub + Vercel','Cada día queda guardado como una versión y el tablero se actualiza solo.']];
+  return head('Calidad de datos',D.calidadOk?'Todos los controles pasaron hoy':'Hay controles que no pasaron','Cómo se arma el tablero cada mañana y qué se verifica antes de mostrar una cifra.',chips())+`
+  <div class="card"><h2>El recorrido de cada mañana</h2><p class="cap">Funciona aunque tu computadora esté apagada.</p><div class="pipe" style="margin-top:20px">${steps.map(s=>`<div><small>${s[0]}</small><b>${s[1]}</b><p>${s[2]}</p></div>`).join('')}</div></div>
+  <div class="card"><h2>Controles de hoy</h2><p class="cap">Cruces entre distintas consultas a Meta. Si alguno no cuadra, el tablero no se actualiza.</p><ul class="checks">${D.controles.map(c=>`<li><span class="ok ${c.ok?'':'ko'}">${icon(c.ok?'check':'x',15)}</span>${esc(c.control)}<span class="d">${esc(c.detalle)}</span></li>`).join('')}</ul></div>
+  <p class="foot">Cuenta ${esc(D.cuenta.nombre)} · ${esc(D.cuenta.id)} · moneda ${esc(D.cuenta.moneda)} · generado el ${fdl(D.generado)}</p>`;
+}
+
+const RENDER={mando:vMando,analisis:vAnalisis,tendencia:vTendencia,embudo:vEmbudo,creativos:vCreativos,audiencia:vAudiencia,alertas:vAlertas,calidad:vCalidad};
+
+function drawCharts(anim=true){
+  if(cur==='mando')drawMain();
+  if(cur==='tendencia')drawSmall();
+  if(cur==='creativos'&&$('retChart'))retention($('retChart'),D.anuncios,hiAd,anim);
+  if(cur==='audiencia'&&$('ageChart'))ageBars($('ageChart'),D.edades);
+}
+function countUp(root){
+  root.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,f=KP[el.dataset.id].f,t0=performance.now(),dur=900,int=Number.isInteger(to);
+    const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=f(k<1?(int?Math.round(to*e):to*e):to);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+}
+function show(id){
+  if(!RENDER[id])id='mando';cur=id;hiAd=-1;
+  document.querySelectorAll('.pf-nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===id));
+  const app=$('app');app.innerHTML=`<section class="view on" id="v-${id}">${RENDER[id]()}</section>`;
+  drawCharts();countUp(app);window.scrollTo({top:0});
+  PF.close();
+  document.title=(VIEWS.flatMap(s=>s.items).find(i=>i.id===id)?.t||'Tablero')+' · '+(D?.marca||'Meta Ads')+' · Cuadro de Mando';
+}
+function nav(){
+  const nAl=D.alertas.filter(a=>a.nivel==='alerta'||a.nivel==='atencion').length;
+  $('nav').innerHTML=VIEWS.map(s=>`<p>${s.sec}</p>`+s.items.map(i=>`<a href="#${i.id}" data-v="${i.id}">${icon(i.ic)}<span>${i.t}</span>${i.badge&&nAl?`<b class="nav-badge hot" aria-label="${nAl} alertas">${nAl}</b>`:''}</a>`).join('')).join('');
+}
+
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-orden]');if(o&&A){copy(A.acciones[+o.dataset.orden].orden,o);return}
+  const c=e.target.closest('[data-copy]');if(c){copy(c.dataset.copy,c);return}
+  const cc=e.target.closest('#cpCli');if(cc&&A){copy(A.mensaje_cliente,cc);return}
+  const m=e.target.closest('#metricSeg button');if(m){metric=m.dataset.m;document.querySelectorAll('#metricSeg button').forEach(b=>b.classList.toggle('on',b===m));drawMain()}
+});
+document.addEventListener('mouseover',e=>{if(cur!=='creativos')return;const l=e.target.closest&&e.target.closest('#retLeg [data-k]');const k=l?+l.dataset.k:-1;if(k!==hiAd){hiAd=k;retention($('retChart'),D.anuncios,hiAd,false)}});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>D&&drawCharts(false),150)});
+
+Promise.all([
+  fetch('meta/datos.json',{cache:'no-store'}).then(r=>r.json()),
+  fetch('meta/analisis.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
+]).then(([d,a])=>{
+  D=d;A=a;if(D.moneda)MON=D.moneda;nav();
+  if(D.demo)$('demo').innerHTML='<div class="demo">Estás viendo <b>datos de ejemplo</b>. Cuando tu asistente haga la primera actualización aparecerán los de tu cuenta.</div>';
+  PF.foot('Meta Ads · datos al '+fd(D.rango.hasta),'Actualizado el '+fdl(D.generado)+' por tu asistente de IA');
+  show(location.hash.slice(1)||'mando');
+}).catch(()=>{$('err').style.display='block'});
+}
+</script>
+</body>
+</html>

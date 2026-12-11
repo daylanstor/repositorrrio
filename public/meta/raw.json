@@ -1,0 +1,1036 @@
+{
+ "generado": "2026-12-10",
+ "demo": true,
+ "cuenta": {
+  "id": "000000000000000",
+  "nombre": "TU NEGOCIO (EJEMPLO)",
+  "moneda": "PEN"
+ },
+ "anuncios_30d": [
+  {
+   "name": "Video testimonio de cliente",
+   "effective_status": "ACTIVE",
+   "creative_id": "900000000000001",
+   "id": "100000000000001",
+   "campaign_name": "Ventas por WhatsApp",
+   "amount_spent": {
+    "value": "234.79",
+    "unit": "PEN"
+   },
+   "impressions": "27260",
+   "reach": "17038",
+   "frequency": "1.6000",
+   "ctr": "4,00%",
+   "link_click": "582",
+   "cost_per_link_click": {
+    "value": "0.40",
+    "unit": "PEN"
+   },
+   "video_play_actions": "23989",
+   "video_p25_watched_actions": "9268",
+   "video_p50_watched_actions": "7044",
+   "video_p75_watched_actions": "5746",
+   "video_p95_watched_actions": "4819",
+   "video_p100_watched_actions": "4541",
+   "video_thruplay_watched_actions": "4798",
+   "video_avg_time_watched_actions": "4",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "405",
+   "cost_per_action_type:onsite_conversion.messaging_conversation_started_7d": {
+    "value": "0.58",
+    "unit": "PEN"
+   },
+   "results": {
+    "indicator": "actions:onsite_conversion.purchase",
+    "values": [
+     {
+      "attribution_windows": [
+       "default"
+      ],
+      "value": "49"
+     }
+    ]
+   },
+   "cost_per_result": {
+    "value": "4.79",
+    "unit": "PEN"
+   },
+   "quality_ranking": "ABOVE_AVERAGE"
+  },
+  {
+   "name": "Video producto en uso",
+   "effective_status": "ACTIVE",
+   "creative_id": "900000000000002",
+   "id": "100000000000002",
+   "campaign_name": "Ventas por WhatsApp",
+   "amount_spent": {
+    "value": "139.97",
+    "unit": "PEN"
+   },
+   "impressions": "14704",
+   "reach": "7948",
+   "frequency": "1.8500",
+   "ctr": "4,60%",
+   "link_click": "347",
+   "cost_per_link_click": {
+    "value": "0.40",
+    "unit": "PEN"
+   },
+   "video_play_actions": "12940",
+   "video_p25_watched_actions": "4411",
+   "video_p50_watched_actions": "3352",
+   "video_p75_watched_actions": "2735",
+   "video_p95_watched_actions": "2294",
+   "video_p100_watched_actions": "2161",
+   "video_thruplay_watched_actions": "2588",
+   "video_avg_time_watched_actions": "5",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "167",
+   "cost_per_action_type:onsite_conversion.messaging_conversation_started_7d": {
+    "value": "0.84",
+    "unit": "PEN"
+   },
+   "results": {
+    "indicator": "actions:onsite_conversion.purchase",
+    "values": [
+     {
+      "attribution_windows": [
+       "default"
+      ],
+      "value": "29"
+     }
+    ]
+   },
+   "cost_per_result": {
+    "value": "4.83",
+    "unit": "PEN"
+   },
+   "quality_ranking": "AVERAGE"
+  },
+  {
+   "name": "Video detrás de cámaras",
+   "effective_status": "ACTIVE",
+   "creative_id": "900000000000003",
+   "id": "100000000000003",
+   "campaign_name": "Ventas por WhatsApp",
+   "amount_spent": {
+    "value": "54.18",
+    "unit": "PEN"
+   },
+   "impressions": "5692",
+   "reach": "2710",
+   "frequency": "2.1000",
+   "ctr": "5,20%",
+   "link_click": "134",
+   "cost_per_link_click": {
+    "value": "0.40",
+    "unit": "PEN"
+   },
+   "video_play_actions": "5009",
+   "video_p25_watched_actions": "1480",
+   "video_p50_watched_actions": "1125",
+   "video_p75_watched_actions": "918",
+   "video_p95_watched_actions": "770",
+   "video_p100_watched_actions": "725",
+   "video_thruplay_watched_actions": "1002",
+   "video_avg_time_watched_actions": "6",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "65",
+   "cost_per_action_type:onsite_conversion.messaging_conversation_started_7d": {
+    "value": "0.83",
+    "unit": "PEN"
+   },
+   "results": {
+    "indicator": "actions:onsite_conversion.purchase",
+    "values": [
+     {
+      "attribution_windows": [
+       "default"
+      ],
+      "value": "12"
+     }
+    ]
+   },
+   "cost_per_result": {
+    "value": "4.51",
+    "unit": "PEN"
+   },
+   "quality_ranking": "AVERAGE"
+  },
+  {
+   "name": "Imagen promoción de lanzamiento",
+   "effective_status": "PAUSED",
+   "creative_id": "900000000000004",
+   "id": "100000000000004",
+   "campaign_name": "Ventas por WhatsApp",
+   "amount_spent": {
+    "value": "22.58",
+    "unit": "PEN"
+   },
+   "impressions": "2371",
+   "reach": "1009",
+   "frequency": "2.3500",
+   "ctr": "5,80%",
+   "link_click": "56",
+   "cost_per_link_click": {
+    "value": "0.40",
+    "unit": "PEN"
+   },
+   "video_play_actions": "2086",
+   "video_p25_watched_actions": "522",
+   "video_p50_watched_actions": "397",
+   "video_p75_watched_actions": "324",
+   "video_p95_watched_actions": "271",
+   "video_p100_watched_actions": "256",
+   "video_thruplay_watched_actions": "417",
+   "video_avg_time_watched_actions": "7",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "12",
+   "cost_per_action_type:onsite_conversion.messaging_conversation_started_7d": {
+    "value": "1.88",
+    "unit": "PEN"
+   },
+   "results": {
+    "indicator": "actions:onsite_conversion.purchase",
+    "values": [
+     {
+      "attribution_windows": [
+       "default"
+      ],
+      "value": "0"
+     }
+    ]
+   },
+   "cost_per_result": null,
+   "quality_ranking": "BELOW_AVERAGE"
+  }
+ ],
+ "anuncios_7d": [
+  {
+   "name": "Video testimonio de cliente",
+   "effective_status": "ACTIVE",
+   "id": "100000000000001",
+   "amount_spent": {
+    "value": "57.90",
+    "unit": "PEN"
+   },
+   "impressions": "6636",
+   "reach": "4740",
+   "frequency": "1.4",
+   "ctr": "4,20%",
+   "link_click": "146",
+   "video_p25_watched_actions": "1659",
+   "video_thruplay_watched_actions": "796",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "94",
+   "results": {
+    "indicator": "actions:onsite_conversion.purchase",
+    "value": "Not available"
+   }
+  },
+  {
+   "name": "Video producto en uso",
+   "effective_status": "ACTIVE",
+   "id": "100000000000002",
+   "amount_spent": {
+    "value": "44.22",
+    "unit": "PEN"
+   },
+   "impressions": "5068",
+   "reach": "3620",
+   "frequency": "1.4",
+   "ctr": "4,70%",
+   "link_click": "111",
+   "video_p25_watched_actions": "1267",
+   "video_thruplay_watched_actions": "608",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "72",
+   "results": {
+    "indicator": "actions:onsite_conversion.purchase",
+    "value": "Not available"
+   }
+  },
+  {
+   "name": "Video detrás de cámaras",
+   "effective_status": "ACTIVE",
+   "id": "100000000000003",
+   "amount_spent": {
+    "value": "3.16",
+    "unit": "PEN"
+   },
+   "impressions": "362",
+   "reach": "259",
+   "frequency": "1.4",
+   "ctr": "5,20%",
+   "link_click": "8",
+   "video_p25_watched_actions": "91",
+   "video_thruplay_watched_actions": "43",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "5",
+   "results": {
+    "indicator": "actions:onsite_conversion.purchase",
+    "value": "Not available"
+   }
+  }
+ ],
+ "conjuntos_30d": [
+  {
+   "name": "Público amplio · Lima",
+   "campaign_name": "Ventas por WhatsApp",
+   "effective_status": "ACTIVE",
+   "daily_budget": {
+    "value": "15",
+    "unit": "PEN"
+   },
+   "id": "200000000000001",
+   "amount_spent": {
+    "value": "451.52",
+    "unit": "PEN"
+   },
+   "impressions": "50027",
+   "reach": "24403",
+   "frequency": "2.050035",
+   "3_second_video_plays": "17454",
+   "video_thruplay_watched_actions": "7251",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "649",
+   "results": {
+    "indicator": "actions:onsite_conversion.purchase",
+    "values": [
+     {
+      "attribution_windows": [
+       "default"
+      ],
+      "value": "90"
+     }
+    ]
+   }
+  }
+ ],
+ "cuenta_diario_30d": [
+  {
+   "date_start": "2026-11-10",
+   "date_stop": "2026-11-10",
+   "amount_spent": {
+    "value": "14.00",
+    "unit": "PEN"
+   },
+   "impressions": "1717",
+   "reach": "1311",
+   "frequency": "1.309687",
+   "ctr": "6,27%",
+   "link_click": "37",
+   "3_second_video_plays": "632",
+   "video_thruplay_watched_actions": "275",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "17",
+   "onsite_conversion_purchase": "2"
+  },
+  {
+   "date_start": "2026-11-11",
+   "date_stop": "2026-11-11",
+   "amount_spent": {
+    "value": "15.09",
+    "unit": "PEN"
+   },
+   "impressions": "1743",
+   "reach": "1381",
+   "frequency": "1.262129",
+   "ctr": "4,16%",
+   "link_click": "44",
+   "3_second_video_plays": "574",
+   "video_thruplay_watched_actions": "247",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "22",
+   "onsite_conversion_purchase": "4"
+  },
+  {
+   "date_start": "2026-11-12",
+   "date_stop": "2026-11-12",
+   "amount_spent": {
+    "value": "15.37",
+    "unit": "PEN"
+   },
+   "impressions": "1676",
+   "reach": "1285",
+   "frequency": "1.304280",
+   "ctr": "5,93%",
+   "link_click": "46",
+   "3_second_video_plays": "536",
+   "video_thruplay_watched_actions": "230",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "24",
+   "onsite_conversion_purchase": "5"
+  },
+  {
+   "date_start": "2026-11-13",
+   "date_stop": "2026-11-13",
+   "amount_spent": {
+    "value": "15.15",
+    "unit": "PEN"
+   },
+   "impressions": "1854",
+   "reach": "1323",
+   "frequency": "1.401361",
+   "ctr": "4,89%",
+   "link_click": "40",
+   "3_second_video_plays": "624",
+   "video_thruplay_watched_actions": "234",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "24",
+   "onsite_conversion_purchase": "3"
+  },
+  {
+   "date_start": "2026-11-14",
+   "date_stop": "2026-11-14",
+   "amount_spent": {
+    "value": "14.86",
+    "unit": "PEN"
+   },
+   "impressions": "1543",
+   "reach": "1092",
+   "frequency": "1.413004",
+   "ctr": "5,68%",
+   "link_click": "29",
+   "3_second_video_plays": "568",
+   "video_thruplay_watched_actions": "220",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "24",
+   "onsite_conversion_purchase": "4"
+  },
+  {
+   "date_start": "2026-11-15",
+   "date_stop": "2026-11-15",
+   "amount_spent": {
+    "value": "15.02",
+    "unit": "PEN"
+   },
+   "impressions": "1617",
+   "reach": "1284",
+   "frequency": "1.259346",
+   "ctr": "6,77%",
+   "link_click": "35",
+   "3_second_video_plays": "508",
+   "video_thruplay_watched_actions": "217",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "18",
+   "onsite_conversion_purchase": "4"
+  },
+  {
+   "date_start": "2026-11-16",
+   "date_stop": "2026-11-16",
+   "amount_spent": {
+    "value": "15.03",
+    "unit": "PEN"
+   },
+   "impressions": "1502",
+   "reach": "1176",
+   "frequency": "1.277211",
+   "ctr": "5,84%",
+   "link_click": "32",
+   "3_second_video_plays": "509",
+   "video_thruplay_watched_actions": "210",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "20",
+   "onsite_conversion_purchase": "3"
+  },
+  {
+   "date_start": "2026-11-17",
+   "date_stop": "2026-11-17",
+   "amount_spent": {
+    "value": "14.47",
+    "unit": "PEN"
+   },
+   "impressions": "1768",
+   "reach": "1319",
+   "frequency": "1.340409",
+   "ctr": "6,07%",
+   "link_click": "41",
+   "3_second_video_plays": "638",
+   "video_thruplay_watched_actions": "262",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "19",
+   "onsite_conversion_purchase": "4"
+  },
+  {
+   "date_start": "2026-11-18",
+   "date_stop": "2026-11-18",
+   "amount_spent": {
+    "value": "15.88",
+    "unit": "PEN"
+   },
+   "impressions": "1698",
+   "reach": "1353",
+   "frequency": "1.254989",
+   "ctr": "6,38%",
+   "link_click": "36",
+   "3_second_video_plays": "606",
+   "video_thruplay_watched_actions": "242",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "23",
+   "onsite_conversion_purchase": "3"
+  },
+  {
+   "date_start": "2026-11-19",
+   "date_stop": "2026-11-19",
+   "amount_spent": {
+    "value": "15.76",
+    "unit": "PEN"
+   },
+   "impressions": "1550",
+   "reach": "1296",
+   "frequency": "1.195988",
+   "ctr": "4,66%",
+   "link_click": "29",
+   "3_second_video_plays": "531",
+   "video_thruplay_watched_actions": "244",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "24",
+   "onsite_conversion_purchase": "3"
+  },
+  {
+   "date_start": "2026-11-20",
+   "date_stop": "2026-11-20",
+   "amount_spent": {
+    "value": "15.26",
+    "unit": "PEN"
+   },
+   "impressions": "1516",
+   "reach": "1063",
+   "frequency": "1.426152",
+   "ctr": "6,66%",
+   "link_click": "41",
+   "3_second_video_plays": "487",
+   "video_thruplay_watched_actions": "219",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "20",
+   "onsite_conversion_purchase": "3"
+  },
+  {
+   "date_start": "2026-11-21",
+   "date_stop": "2026-11-21",
+   "amount_spent": {
+    "value": "15.82",
+    "unit": "PEN"
+   },
+   "impressions": "1864",
+   "reach": "1589",
+   "frequency": "1.173065",
+   "ctr": "4,69%",
+   "link_click": "34",
+   "3_second_video_plays": "615",
+   "video_thruplay_watched_actions": "259",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "19",
+   "onsite_conversion_purchase": "2"
+  },
+  {
+   "date_start": "2026-11-22",
+   "date_stop": "2026-11-22",
+   "amount_spent": {
+    "value": "15.48",
+    "unit": "PEN"
+   },
+   "impressions": "1698",
+   "reach": "1391",
+   "frequency": "1.220705",
+   "ctr": "4,36%",
+   "link_click": "37",
+   "3_second_video_plays": "646",
+   "video_thruplay_watched_actions": "290",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "22",
+   "onsite_conversion_purchase": "3"
+  },
+  {
+   "date_start": "2026-11-23",
+   "date_stop": "2026-11-23",
+   "amount_spent": {
+    "value": "14.98",
+    "unit": "PEN"
+   },
+   "impressions": "1424",
+   "reach": "1232",
+   "frequency": "1.155844",
+   "ctr": "6,91%",
+   "link_click": "38",
+   "3_second_video_plays": "546",
+   "video_thruplay_watched_actions": "207",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "24",
+   "onsite_conversion_purchase": "4"
+  },
+  {
+   "date_start": "2026-11-24",
+   "date_stop": "2026-11-24",
+   "amount_spent": {
+    "value": "15.13",
+    "unit": "PEN"
+   },
+   "impressions": "1746",
+   "reach": "1323",
+   "frequency": "1.319728",
+   "ctr": "6,10%",
+   "link_click": "32",
+   "3_second_video_plays": "570",
+   "video_thruplay_watched_actions": "249",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "19",
+   "onsite_conversion_purchase": "2"
+  },
+  {
+   "date_start": "2026-11-25",
+   "date_stop": "2026-11-25",
+   "amount_spent": {
+    "value": "15.43",
+    "unit": "PEN"
+   },
+   "impressions": "1696",
+   "reach": "1426",
+   "frequency": "1.189341",
+   "ctr": "4,11%",
+   "link_click": "42",
+   "3_second_video_plays": "650",
+   "video_thruplay_watched_actions": "292",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "17",
+   "onsite_conversion_purchase": "2"
+  },
+  {
+   "date_start": "2026-11-26",
+   "date_stop": "2026-11-26",
+   "amount_spent": {
+    "value": "15.77",
+    "unit": "PEN"
+   },
+   "impressions": "1906",
+   "reach": "1494",
+   "frequency": "1.275770",
+   "ctr": "6,65%",
+   "link_click": "39",
+   "3_second_video_plays": "707",
+   "video_thruplay_watched_actions": "306",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "26",
+   "onsite_conversion_purchase": "6"
+  },
+  {
+   "date_start": "2026-11-27",
+   "date_stop": "2026-11-27",
+   "amount_spent": {
+    "value": "14.80",
+    "unit": "PEN"
+   },
+   "impressions": "1510",
+   "reach": "1203",
+   "frequency": "1.255195",
+   "ctr": "5,01%",
+   "link_click": "37",
+   "3_second_video_plays": "536",
+   "video_thruplay_watched_actions": "232",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "19",
+   "onsite_conversion_purchase": "4"
+  },
+  {
+   "date_start": "2026-11-28",
+   "date_stop": "2026-11-28",
+   "amount_spent": {
+    "value": "15.45",
+    "unit": "PEN"
+   },
+   "impressions": "1664",
+   "reach": "1149",
+   "frequency": "1.448216",
+   "ctr": "6,75%",
+   "link_click": "40",
+   "3_second_video_plays": "647",
+   "video_thruplay_watched_actions": "289",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "18",
+   "onsite_conversion_purchase": "2"
+  },
+  {
+   "date_start": "2026-11-29",
+   "date_stop": "2026-11-29",
+   "amount_spent": {
+    "value": "14.40",
+    "unit": "PEN"
+   },
+   "impressions": "1647",
+   "reach": "1192",
+   "frequency": "1.381711",
+   "ctr": "4,56%",
+   "link_click": "45",
+   "3_second_video_plays": "584",
+   "video_thruplay_watched_actions": "238",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "17",
+   "onsite_conversion_purchase": "3"
+  },
+  {
+   "date_start": "2026-11-30",
+   "date_stop": "2026-11-30",
+   "amount_spent": {
+    "value": "14.89",
+    "unit": "PEN"
+   },
+   "impressions": "1489",
+   "reach": "1144",
+   "frequency": "1.301573",
+   "ctr": "6,25%",
+   "link_click": "38",
+   "3_second_video_plays": "528",
+   "video_thruplay_watched_actions": "209",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "21",
+   "onsite_conversion_purchase": "3"
+  },
+  {
+   "date_start": "2026-12-01",
+   "date_stop": "2026-12-01",
+   "amount_spent": {
+    "value": "14.05",
+    "unit": "PEN"
+   },
+   "impressions": "1461",
+   "reach": "1181",
+   "frequency": "1.237087",
+   "ctr": "5,29%",
+   "link_click": "30",
+   "3_second_video_plays": "537",
+   "video_thruplay_watched_actions": "229",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "19",
+   "onsite_conversion_purchase": "2"
+  },
+  {
+   "date_start": "2026-12-02",
+   "date_stop": "2026-12-02",
+   "amount_spent": {
+    "value": "14.15",
+    "unit": "PEN"
+   },
+   "impressions": "1672",
+   "reach": "1235",
+   "frequency": "1.353846",
+   "ctr": "6,29%",
+   "link_click": "46",
+   "3_second_video_plays": "640",
+   "video_thruplay_watched_actions": "232",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "22",
+   "onsite_conversion_purchase": "5"
+  },
+  {
+   "date_start": "2026-12-03",
+   "date_stop": "2026-12-03",
+   "amount_spent": {
+    "value": "15.20",
+    "unit": "PEN"
+   },
+   "impressions": "1774",
+   "reach": "1511",
+   "frequency": "1.174057",
+   "ctr": "4,03%",
+   "link_click": "34",
+   "3_second_video_plays": "569",
+   "video_thruplay_watched_actions": "210",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "28",
+   "onsite_conversion_purchase": "2"
+  },
+  {
+   "date_start": "2026-12-04",
+   "date_stop": "2026-12-04",
+   "amount_spent": {
+    "value": "15.21",
+    "unit": "PEN"
+   },
+   "impressions": "1876",
+   "reach": "1387",
+   "frequency": "1.352559",
+   "ctr": "6,98%",
+   "link_click": "38",
+   "3_second_video_plays": "612",
+   "video_thruplay_watched_actions": "248",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "22",
+   "onsite_conversion_purchase": "1"
+  },
+  {
+   "date_start": "2026-12-05",
+   "date_stop": "2026-12-05",
+   "amount_spent": {
+    "value": "14.85",
+    "unit": "PEN"
+   },
+   "impressions": "1711",
+   "reach": "1464",
+   "frequency": "1.168716",
+   "ctr": "6,92%",
+   "link_click": "35",
+   "3_second_video_plays": "587",
+   "video_thruplay_watched_actions": "259",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "27",
+   "onsite_conversion_purchase": "2"
+  },
+  {
+   "date_start": "2026-12-06",
+   "date_stop": "2026-12-06",
+   "amount_spent": {
+    "value": "14.30",
+    "unit": "PEN"
+   },
+   "impressions": "1756",
+   "reach": "1320",
+   "frequency": "1.330303",
+   "ctr": "4,82%",
+   "link_click": "35",
+   "3_second_video_plays": "574",
+   "video_thruplay_watched_actions": "211",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "23",
+   "onsite_conversion_purchase": "1"
+  },
+  {
+   "date_start": "2026-12-07",
+   "date_stop": "2026-12-07",
+   "amount_spent": {
+    "value": "15.29",
+    "unit": "PEN"
+   },
+   "impressions": "1708",
+   "reach": "1341",
+   "frequency": "1.273676",
+   "ctr": "4,02%",
+   "link_click": "36",
+   "3_second_video_plays": "540",
+   "video_thruplay_watched_actions": "195",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "24",
+   "onsite_conversion_purchase": "3"
+  },
+  {
+   "date_start": "2026-12-08",
+   "date_stop": "2026-12-08",
+   "amount_spent": {
+    "value": "14.83",
+    "unit": "PEN"
+   },
+   "impressions": "1449",
+   "reach": "1051",
+   "frequency": "1.378687",
+   "ctr": "6,89%",
+   "link_click": "32",
+   "3_second_video_plays": "539",
+   "video_thruplay_watched_actions": "240",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "21",
+   "onsite_conversion_purchase": "3"
+  },
+  {
+   "date_start": "2026-12-09",
+   "date_stop": "2026-12-09",
+   "amount_spent": {
+    "value": "15.60",
+    "unit": "PEN"
+   },
+   "impressions": "1792",
+   "reach": "1379",
+   "frequency": "1.299492",
+   "ctr": "6,17%",
+   "link_click": "41",
+   "3_second_video_plays": "614",
+   "video_thruplay_watched_actions": "256",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "26",
+   "onsite_conversion_purchase": "2"
+  }
+ ],
+ "edad_genero_30d": [
+  {
+   "age": "18-24",
+   "gender": "female",
+   "amount_spent": {
+    "value": "17.34",
+    "unit": "PEN"
+   },
+   "impressions": "1921",
+   "reach": "1011",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "19"
+  },
+  {
+   "age": "18-24",
+   "gender": "male",
+   "amount_spent": {
+    "value": "8.94",
+    "unit": "PEN"
+   },
+   "impressions": "991",
+   "reach": "522",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "10"
+  },
+  {
+   "age": "18-24",
+   "gender": "unknown",
+   "amount_spent": {
+    "value": "0.81",
+    "unit": "PEN"
+   },
+   "impressions": "90",
+   "reach": "47",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "1"
+  },
+  {
+   "age": "25-34",
+   "gender": "female",
+   "amount_spent": {
+    "value": "86.69",
+    "unit": "PEN"
+   },
+   "impressions": "9605",
+   "reach": "5055",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "141"
+  },
+  {
+   "age": "25-34",
+   "gender": "male",
+   "amount_spent": {
+    "value": "44.70",
+    "unit": "PEN"
+   },
+   "impressions": "4953",
+   "reach": "2607",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "73"
+  },
+  {
+   "age": "25-34",
+   "gender": "unknown",
+   "amount_spent": {
+    "value": "4.06",
+    "unit": "PEN"
+   },
+   "impressions": "450",
+   "reach": "237",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "7"
+  },
+  {
+   "age": "35-44",
+   "gender": "female",
+   "amount_spent": {
+    "value": "92.47",
+    "unit": "PEN"
+   },
+   "impressions": "10245",
+   "reach": "5392",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "150"
+  },
+  {
+   "age": "35-44",
+   "gender": "male",
+   "amount_spent": {
+    "value": "47.68",
+    "unit": "PEN"
+   },
+   "impressions": "5283",
+   "reach": "2781",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "77"
+  },
+  {
+   "age": "35-44",
+   "gender": "unknown",
+   "amount_spent": {
+    "value": "4.34",
+    "unit": "PEN"
+   },
+   "impressions": "480",
+   "reach": "253",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "7"
+  },
+  {
+   "age": "45-54",
+   "gender": "female",
+   "amount_spent": {
+    "value": "52.02",
+    "unit": "PEN"
+   },
+   "impressions": "5763",
+   "reach": "3033",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "59"
+  },
+  {
+   "age": "45-54",
+   "gender": "male",
+   "amount_spent": {
+    "value": "26.82",
+    "unit": "PEN"
+   },
+   "impressions": "2972",
+   "reach": "1564",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "30"
+  },
+  {
+   "age": "45-54",
+   "gender": "unknown",
+   "amount_spent": {
+    "value": "2.44",
+    "unit": "PEN"
+   },
+   "impressions": "270",
+   "reach": "142",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "3"
+  },
+  {
+   "age": "55-64",
+   "gender": "female",
+   "amount_spent": {
+    "value": "28.90",
+    "unit": "PEN"
+   },
+   "impressions": "3202",
+   "reach": "1685",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "33"
+  },
+  {
+   "age": "55-64",
+   "gender": "male",
+   "amount_spent": {
+    "value": "14.90",
+    "unit": "PEN"
+   },
+   "impressions": "1651",
+   "reach": "869",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "17"
+  },
+  {
+   "age": "55-64",
+   "gender": "unknown",
+   "amount_spent": {
+    "value": "1.35",
+    "unit": "PEN"
+   },
+   "impressions": "150",
+   "reach": "79",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "1"
+  },
+  {
+   "age": "65+",
+   "gender": "female",
+   "amount_spent": {
+    "value": "11.56",
+    "unit": "PEN"
+   },
+   "impressions": "1281",
+   "reach": "674",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "13"
+  },
+  {
+   "age": "65+",
+   "gender": "male",
+   "amount_spent": {
+    "value": "5.96",
+    "unit": "PEN"
+   },
+   "impressions": "660",
+   "reach": "347",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "7"
+  },
+  {
+   "age": "65+",
+   "gender": "unknown",
+   "amount_spent": {
+    "value": "0.54",
+    "unit": "PEN"
+   },
+   "impressions": "60",
+   "reach": "32",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "1"
+  }
+ ],
+ "plataforma_30d": [
+  {
+   "publisher_platform": "facebook",
+   "amount_spent": {
+    "value": "279.94",
+    "unit": "PEN"
+   },
+   "impressions": "30016",
+   "ctr": "4,60%",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "376"
+  },
+  {
+   "publisher_platform": "instagram",
+   "amount_spent": {
+    "value": "171.58",
+    "unit": "PEN"
+   },
+   "impressions": "20011",
+   "ctr": "5,10%",
+   "actions:onsite_conversion.messaging_conversation_started_7d": "273"
+  }
+ ]
+}

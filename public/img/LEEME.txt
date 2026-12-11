@@ -1,0 +1,2 @@
+Opcional: sube aquí tu foto o tu logo y escribe su nombre en public/config.js (por ejemplo img/logo.png).
+Si no subes nada, el tablero muestra la inicial de tu marca.
